@@ -1,7 +1,7 @@
 import { siteConfig } from './site-config.js';
 import { translations } from './translations.js';
 
-const digitsOnly = value => value.replace(/\D/g, '');
+const digitsOnly = value => String(value || '').replace(/\D/g, '');
 
 export function buildInquiryMessage(values = {}, language = 'en') {
   const t = translations[language]?.whatsapp || translations.en.whatsapp;
@@ -17,8 +17,18 @@ export function buildInquiryMessage(values = {}, language = 'en') {
   return lines.join('\n');
 }
 
+// Short message behind every per-object button: the object is already named.
+export function priceMessage(objectName, language = 'en') {
+  const t = translations[language]?.whatsapp || translations.en.whatsapp;
+  return [t.intro, '', `${t.service}: ${objectName}`, t.priceAsk].join('\n');
+}
+
 export function whatsappUrl(message) {
   return `https://wa.me/${digitsOnly(siteConfig.whatsapp)}?text=${encodeURIComponent(message)}`;
+}
+
+export function callUrl() {
+  return `tel:${siteConfig.phone.replace(/[^\d+]/g, '')}`;
 }
 
 export function openWhatsApp(message) {

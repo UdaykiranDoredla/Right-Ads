@@ -257,12 +257,219 @@ function buildBillBook(group) {
   box(group, [.05, 1.13, .12], metal(0xd8bd69, .58, .1), [-.65, 0, .01]);
 }
 
+function buildVehicle(group) {
+  const body = new THREE.MeshStandardMaterial({ color: 0xeef2f9, roughness: .38, metalness: .22 });
+  const stripe = new THREE.MeshStandardMaterial({ color: 0x2f6bff, roughness: .34, metalness: .18 });
+  box(group, [2.4, .95, 1.05], body, [0, -.25, 0]);
+  box(group, [2.42, .34, 1.07], stripe, [0, -.78, 0]);
+  box(group, [2.1, .1, 1.0], metal(0xd4dae6, .5, .2), [0, .3, 0]);
+  for (const x of [-.62, -.18, .26, .7]) {
+    box(group, [.36, .34, .02], new THREE.MeshStandardMaterial({ color: 0x8fc9f2, roughness: .12, metalness: .35 }), [x, .04, .54]);
+  }
+  const wrap = new THREE.Mesh(new THREE.PlaneGeometry(2.0, .52), new THREE.MeshBasicMaterial({ map: artwork('YOUR BRAND', 'ON THE BUS', '#13233d', '#62e6ff') }));
+  wrap.position.set(-.05, -.3, .535);
+  group.add(wrap);
+  const dark = metal(0x1c2431, .5, .35);
+  for (const x of [-.78, .78]) {
+    const wheel = new THREE.Mesh(new THREE.CylinderGeometry(.3, .3, .16, 26), dark);
+    wheel.rotation.x = Math.PI / 2;
+    wheel.position.set(x, -.92, .5);
+    wheel.castShadow = true;
+    group.add(wheel);
+    const far = wheel.clone();
+    far.position.z = -.5;
+    group.add(far);
+  }
+}
+
+function buildMural(group) {
+  const wall = metal(0x9aa3ae, .78, .03);
+  box(group, [2.7, 1.8, .16], wall);
+  const paint = new THREE.Mesh(new THREE.PlaneGeometry(2.42, 1.5), new THREE.MeshBasicMaterial({ map: artwork('PAINTED', 'ON THE WALL', '#20413a', '#ffc857') }));
+  paint.position.z = .085;
+  group.add(paint);
+  const roller = new THREE.Mesh(new THREE.CylinderGeometry(.12, .12, .5, 20), metal(0xd8b64a, .6, .1));
+  roller.rotation.z = Math.PI / 2;
+  roller.position.set(.9, -.95, .35);
+  group.add(roller);
+}
+
+function buildGlow(group) {
+  const texture = artwork('GLOW SIGN', 'OPEN 24 HOURS', '#0c1830', '#62e6ff');
+  makePanel(group, 2.3, 1.15, texture, true);
+  const edge = new THREE.Mesh(new THREE.BoxGeometry(2.5, 1.35, .05), new THREE.MeshStandardMaterial({ color: 0x0e1a2e, roughness: .6 }));
+  edge.position.z = -.08;
+  group.add(edge);
+  const tube = new THREE.MeshBasicMaterial({ color: 0xdff5ff });
+  for (const y of [-.62, .62]) {
+    const bar = new THREE.Mesh(new THREE.BoxGeometry(2.34, .045, .045), tube);
+    bar.position.set(0, y, .09);
+    group.add(bar);
+  }
+  const light = new THREE.PointLight(0x9fe8ff, 9, 4.5);
+  light.position.set(0, 0, .8);
+  group.add(light);
+}
+
+function buildAcrylic(group) {
+  const wall = metal(0x2a3344, .82, .05);
+  box(group, [2.6, 1.7, .12], wall);
+  const letters = artwork('RIGHT', 'ADS', '#1b2740', '#ffd166');
+  const face = new THREE.Mesh(new THREE.PlaneGeometry(2.2, .9), new THREE.MeshStandardMaterial({ map: letters, roughness: .3, metalness: .25 }));
+  face.position.z = .075;
+  group.add(face);
+  const stud = metal(0xb9c4d6, .22, .85);
+  for (let i = 0; i < 4; i++) {
+    const bar = box(group, [.34, .34, .1], stud, [-.78 + i * .52, .72, .12]);
+    bar.castShadow = true;
+  }
+  const spacer = metal(0x8f9bb0, .3, .7);
+  for (const x of [-1.0, 1.0]) cylinderBetween(group, [x, -.72, .02], [x, -.72, .2], .03, spacer, 10);
+}
+
+function buildCards(group) {
+  const stock = new THREE.MeshStandardMaterial({ map: artwork('RIGHT ADS', 'VISITING CARD', '#eef3ff', '#2f6bff'), roughness: .5, metalness: .04 });
+  for (let i = 0; i < 5; i++) {
+    const card = box(group, [1.5, .92, .016], stock, [0, -.3 + i * .018, .03 + i * .012]);
+    card.rotation.z = (i % 2 ? 1 : -1) * .012;
+  }
+  const tray = box(group, [1.66, 1.08, .09], metal(0x1f2937, .55, .2), [0, -.26, -.05]);
+  tray.castShadow = true;
+}
+
+function buildLetterhead(group) {
+  const paper = new THREE.MeshStandardMaterial({ color: 0xf7f9ff, roughness: .82 });
+  for (let i = 0; i < 7; i++) box(group, [1.28, 1.72, .012], paper, [0, -.14 + i * .016, .02 + i * .01]);
+  const header = new THREE.Mesh(new THREE.PlaneGeometry(1.12, .34), new THREE.MeshBasicMaterial({ map: artwork('RIGHT ADS', 'LETTERHEAD', '#ffffff', '#2f6bff') }));
+  header.position.set(0, .52, .11);
+  group.add(header);
+  const lines = new THREE.MeshBasicMaterial({ color: 0xb9c4d8 });
+  for (let i = 0; i < 5; i++) {
+    const line = new THREE.Mesh(new THREE.PlaneGeometry(.92 - i * .06, .022), lines);
+    line.position.set(-.06, .18 - i * .16, .11);
+    group.add(line);
+  }
+}
+
+function buildMug(group) {
+  const ceramic = new THREE.MeshStandardMaterial({ color: 0xf7fbff, roughness: .28, metalness: .06 });
+  const body = new THREE.Mesh(new THREE.CylinderGeometry(.52, .46, .86, 40), ceramic);
+  body.position.y = -.06;
+  body.castShadow = true;
+  group.add(body);
+  const rim = new THREE.Mesh(new THREE.TorusGeometry(.52, .035, 12, 40), ceramic);
+  rim.rotation.x = Math.PI / 2;
+  rim.position.y = .37;
+  group.add(rim);
+  const handle = new THREE.Mesh(new THREE.TorusGeometry(.28, .06, 12, 32, Math.PI * 1.35), ceramic);
+  handle.position.set(.55, -.04, 0);
+  handle.rotation.z = -.5;
+  handle.castShadow = true;
+  group.add(handle);
+  const print = new THREE.Mesh(new THREE.PlaneGeometry(.62, .44), new THREE.MeshBasicMaterial({ map: artwork('RIGHT', 'ADS', '#ffffff', '#2f6bff'), transparent: true }));
+  print.position.set(-.06, -.06, .485);
+  group.add(print);
+}
+
+function buildPen(group) {
+  const shell = new THREE.MeshStandardMaterial({ color: 0x1b2b4a, roughness: .3, metalness: .5 });
+  const body = new THREE.Mesh(new THREE.CylinderGeometry(.075, .06, 1.75, 24), shell);
+  body.rotation.z = .32;
+  body.castShadow = true;
+  group.add(body);
+  const cap = new THREE.Mesh(new THREE.CylinderGeometry(.082, .082, .52, 24), metal(0xd8b64a, .28, .82));
+  cap.rotation.z = .32;
+  cap.position.set(.29, .52, 0);
+  group.add(cap);
+  const clip = box(group, [.03, .3, .05], metal(0xd8b64a, .3, .8), [.4, .62, 0]);
+  clip.rotation.z = .32;
+  const tip = new THREE.Mesh(new THREE.ConeGeometry(.06, .18, 18), metal(0xcfd8e6, .3, .6));
+  tip.rotation.z = -.32 - Math.PI;
+  tip.position.set(-.86, -.58, 0);
+  group.add(tip);
+}
+
+function buildUmbrella(group) {
+  const canopy = new THREE.Mesh(new THREE.ConeGeometry(1.15, .62, 8, 1, true), new THREE.MeshStandardMaterial({ map: artwork('RIGHT ADS', 'IN EVERY RAIN', '#1a3a6b', '#ffc857'), side: THREE.DoubleSide, roughness: .55 }));
+  canopy.position.y = .35;
+  canopy.castShadow = true;
+  group.add(canopy);
+  const shaft = new THREE.Mesh(new THREE.CylinderGeometry(.035, .035, 2.2, 14), metal(0xb9c4d6, .3, .8));
+  group.add(shaft);
+  const handle = new THREE.Mesh(new THREE.TorusGeometry(.16, .035, 10, 26, Math.PI), metal(0x8a5a2b, .55, .1));
+  handle.rotation.z = Math.PI / 2;
+  handle.position.set(.16, -1.05, 0);
+  group.add(handle);
+  for (let i = 0; i < 8; i++) {
+    const rib = cylinderBetween(group, [0, .35, 0], [Math.cos(i * Math.PI / 4) * 1.14, .04, Math.sin(i * Math.PI / 4) * 1.14], .012, metal(0x9aa6b8, .4, .6), 8);
+    rib.castShadow = false;
+  }
+}
+
+function buildBag(group) {
+  const cloth = new THREE.MeshStandardMaterial({ color: 0xf0e9dc, roughness: .88 });
+  box(group, [1.35, 1.45, .38], cloth);
+  const print = new THREE.Mesh(new THREE.PlaneGeometry(1.05, .95), new THREE.MeshBasicMaterial({ map: artwork('RIGHT', 'ADS', '#f0e9dc', '#23426f') }));
+  print.position.z = .2;
+  group.add(print);
+  const strap = new THREE.MeshStandardMaterial({ color: 0xc9b48c, roughness: .8 });
+  for (const x of [-.3, .3]) {
+    const handle = new THREE.Mesh(new THREE.TorusGeometry(.3, .045, 10, 26, Math.PI), strap);
+    handle.position.set(x, .78, 0);
+    group.add(handle);
+  }
+}
+
+function buildStandee(group) {
+  const texture = artwork('STANDEE', 'PULL UP BANNER', '#12203a', '#ffc857');
+  makePanel(group, 1.5, 2.35, texture);
+  const frame = metal(0x8d99ab, .35, .65);
+  cylinderBetween(group, [-.62, -1.2, .02], [-.6, -2.05, -.55], .03, frame, 12);
+  cylinderBetween(group, [.62, -1.2, .02], [.6, -2.05, -.55], .03, frame, 12);
+  cylinderBetween(group, [-.72, -2.05, -.55], [.72, -2.05, -.55], .03, frame, 12);
+  box(group, [1.5, .05, .16], metal(0x3a4557, .5, .3), [0, -2.02, -.4]);
+}
+
+function buildFlag(group) {
+  const pole = new THREE.Mesh(new THREE.CylinderGeometry(.035, .035, 2.9, 14), metal(0xa9b5c6, .3, .8));
+  pole.position.y = -.1;
+  group.add(pole);
+  const geometry = new THREE.PlaneGeometry(1.5, .95, 22, 8);
+  const position = geometry.attributes.position;
+  for (let i = 0; i < position.count; i++) {
+    const x = position.getX(i);
+    position.setZ(i, Math.sin((x + .75) * 3.1) * .16);
+  }
+  geometry.computeVertexNormals();
+  const flag = new THREE.Mesh(geometry, new THREE.MeshStandardMaterial({ map: artwork('RIGHT ADS', 'YOUR EVENT', '#1d3a6e', '#ffc857'), side: THREE.DoubleSide, roughness: .7 }));
+  flag.position.set(.78, .92, 0);
+  group.add(flag);
+  const base = new THREE.Mesh(new THREE.CylinderGeometry(.3, .34, .12, 20), metal(0x2b3648, .55, .3));
+  base.position.y = -1.55;
+  group.add(base);
+}
+
+function buildBackdrop(group) {
+  const cloth = new THREE.MeshStandardMaterial({ map: artwork('WELCOME', 'TO THE EVENT', '#1b2b52', '#ffd166'), side: THREE.DoubleSide, roughness: .8 });
+  const panel = new THREE.Mesh(new THREE.PlaneGeometry(2.7, 1.75), cloth);
+  panel.position.set(0, .45, 0);
+  group.add(panel);
+  const frame = metal(0x9aa6b8, .35, .7);
+  for (const x of [-1.38, 1.38]) cylinderBetween(group, [x, -.42, -.03], [x, 1.35, -.03], .035, frame, 12);
+  cylinderBetween(group, [-1.42, 1.35, -.03], [1.42, 1.35, -.03], .035, frame, 12);
+  for (const x of [-1.1, 1.1]) cylinderBetween(group, [x, -.42, -.03], [x * 1.25, -1.9, .5], .03, frame, 12);
+  box(group, [.16, .05, 1.0], metal(0x2f3a4d, .55, .3), [0, -1.9, .2]);
+}
+
 const modelBuilders = {
   blacklight: buildBlacklight, hoarding: buildHoarding, auto: buildAuto,
-  flex: buildFlex, flute: buildFluteBoard, oneway: buildOneWay, wall: buildWallSticker,
-  id: buildIdCard, file: buildFile, label: buildBookLabel, offset: buildOffset,
-  brochure: buildBrochure, pamphlet: buildPamphlet, calendar: buildCalendar,
-  keychain: buildKeychain, billbook: buildBillBook
+  vehicle: buildVehicle, mural: buildMural,
+  flex: buildFlex, flute: buildFluteBoard, oneway: buildOneWay, glow: buildGlow,
+  acrylic: buildAcrylic, wall: buildWallSticker,
+  id: buildIdCard, file: buildFile, label: buildBookLabel, cards: buildCards, letterhead: buildLetterhead,
+  offset: buildOffset, brochure: buildBrochure, pamphlet: buildPamphlet, calendar: buildCalendar, billbook: buildBillBook,
+  mug: buildMug, pen: buildPen, keychain: buildKeychain, umbrella: buildUmbrella, bag: buildBag,
+  standee: buildStandee, flag: buildFlag, backdrop: buildBackdrop
 };
 
 export async function mountProductViewer(root) {
@@ -335,7 +542,7 @@ export async function mountProductViewer(root) {
         });
       }
       modelBuilders[selected.model]?.(product);
-      const fitScale = ['keychain', 'id', 'label'].includes(selected.model) ? .9 : 1;
+      const fitScale = ['keychain', 'id', 'label', 'cards', 'letterhead', 'mug', 'pen', 'umbrella'].includes(selected.model) ? .9 : 1;
       product.scale.setScalar(fitScale);
     }
     picker.addEventListener('change', event => selectProduct(event.target.value));
@@ -377,7 +584,7 @@ export async function mountProductViewer(root) {
 
     let frame = 0;
     let onScreen = true;
-    const fitFor = () => ['keychain', 'id', 'label'].includes(allProducts.find(item => item.id === activeProduct)?.model) ? .9 : 1;
+    const fitFor = () => ['keychain', 'id', 'label', 'cards', 'letterhead', 'mug', 'pen', 'umbrella'].includes(allProducts.find(item => item.id === activeProduct)?.model) ? .9 : 1;
     function draw() {
       if (!dragging) targetY += .0013;
       rotationX += (targetX - rotationX) * .08;

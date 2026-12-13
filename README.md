@@ -1,59 +1,61 @@
-# Right Ads — Advertising & Print Studio website
+# Right Ads — advertising and printing studio website
 
 Live site: https://udaykirandoredla.github.io/Right-Ads/
 
-One page website for Right Ads, a print and advertising studio in Miryalaguda, Telangana.
-The studio makes hoardings, blacklight boards, flex and vinyl banners, ID cards, brochures,
-calendars, keychains and other physical advertising items.
+Right Ads is a print and advertising studio on Lalitha Theatre Road, Miryalaguda, Telangana.
+The studio advertises every physical object: hoardings, blacklight boards, auto rickshaw and bus
+branding, flex and vinyl banners, glow sign boards, acrylic letters, wall stickers, ID cards,
+files, book labels, visiting cards, letterheads, offset printing, brochures, pamphlets, calendars,
+bill books, mugs, pens, keychains, umbrellas, bags, standees, flags and backdrops.
 
 ## What the page does
 
-- **3D preview.** A real 3D model of each product. Drag to turn it, scroll to zoom,
-  double click to reset. Pick a product from the list to change it.
-- **Three languages.** English, Hindi and Telugu. The choice is saved in the browser.
-  A Telugu browser opens the site in Telugu.
-- **Spoken guide.** A recorded voice explains the whole site in Telugu, Hindi and English.
-  Tap the button under the hero headline, the "Voice help" button, or a footer guide button.
-  The audio is a plain MP3 file, so it also works on phones with no Telugu voice installed.
-  If the MP3 cannot play, the page falls back to the device speech voice.
-- **Voice commands.** In Chrome, tap "Voice command" and say "services", "3D hoarding",
-  "gallery", "listen", "call" or "WhatsApp". The buttons in the panel always work,
-  even when the browser cannot take voice input.
-- **Project starter.** The form builds a ready WhatsApp message with the service,
-  quantity, timeline and notes.
-- **Directions.** Google Maps and Apple Maps links, plus the studio photo and address.
+- **29 objects in six categories.** Each object has its own WhatsApp button, so the message
+  arrives with the object already named. The page has no contact form that can fail silently:
+  every enquiry ends in WhatsApp or a phone call.
+- **Live 3D preview.** Every object has a 3D model. Drag to turn it, scroll to zoom, double click
+  to reset. The list in the preview jumps to any object.
+- **Recorded audio guide.** Telugu, Hindi and English, read by a free neural voice and stored as
+  plain MP3. It plays on any phone, with no microphone and no installed language voice.
+  Buttons sit in the hero, the floating audio panel, the footer and the mobile bar.
+- **Three languages.** English, Hindi and Telugu. The browser language is used on the first visit
+  and the choice is saved.
+- **Project starter.** The form builds a ready WhatsApp message with the object, quantity and
+  timeline, or copies the same message.
 
 ## Edit the contact details
 
 Open `docs/js/site-config.js`.
 
-- `phone` — the number behind every "call" button.
+- `phone` — the number behind every call button.
 - `whatsapp` — the number behind every WhatsApp button.
-- `serviceImages` — the photo used on each service card.
+- `maps` — the Google and Apple map links.
+- `serviceImages` — one photo per category.
 
-## Edit text, prices or services
+## Edit the catalogue or the text
 
-- `docs/js/translations.js` — all page text in the three languages.
-- `docs/js/catalog.js` — the service list, the 3D model for each service, and the
-  reference photo shown next to it.
-- `docs/js/audio-config.js` — the three guide tracks and their labels.
-- `docs/assets/audio/` — `te-guide.mp3`, `hi-guide.mp3`, `en-guide.mp3`.
-  Replace a file with your own recording and keep the same name.
+- `docs/js/catalog.js` — the six categories, the 29 objects, the 3D model for each object,
+  the reference photo and the image library.
+- `docs/js/translations.js` — all page text in the three languages. Keys match the
+  `data-i18n` attributes in `docs/index.html`.
+- `docs/js/audio-config.js` and `docs/assets/audio/` — the three guide tracks. Replace a file
+  with your own recording and keep the same name.
 
 ## Add your own photos
 
-Put the photo in `docs/assets/`, save it as WebP, and point to it in
-`docs/js/site-config.js` or in the image library section of `docs/index.html`.
+Put the photo in `docs/assets/` as WebP, then point to it in `site-config.js`, `catalog.js`
+or in the image library section of `index.html`. Keep the width and height numbers so the page
+does not jump while loading.
 
-## Speed notes
+## How it is built
 
-- Images are WebP. The logo went from 1.2 MB to 6 KB.
-- No CSS framework is loaded. The page uses one stylesheet.
-- Three.js is loaded from a free CDN only after the page is visible, and the 3D loop
-  stops when the preview is off the screen or the tab is hidden.
-- Gallery images load only when the visitor scrolls to them.
+- One hand-written stylesheet. No CSS framework.
+- Three.js loads from a free CDN only after the page is visible, and the render loop stops when
+  the preview scrolls away or the tab is hidden.
+- Images are WebP and load as the visitor scrolls.
+- The audio files load only when a visitor presses play.
 
 ## Credits
 
 Three.js (MIT), Google Fonts (Manrope, DM Mono, Noto Sans Devanagari, Noto Sans Telugu),
-and the browser Web Speech API. All free to use.
+Edge neural text-to-speech for the guide recordings.

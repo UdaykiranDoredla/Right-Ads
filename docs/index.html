@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#0a1020">
-  <meta name="description" content="Right Ads, Miryalaguda. Design, premium printing and expert installation for brands that need to be seen: hoardings, blacklight boards, flex and vinyl banners, ID cards, brochures and offset printing.">
-  <title>RIGHT ADS — Make your brand impossible to miss</title>
+  <meta name="theme-color" content="#070c17">
+  <meta name="description" content="Right Ads in Miryalaguda prints and installs advertising for every physical object: hoardings, banners, glow sign boards, ID cards, brochures, mugs, standees and more. Free price on WhatsApp.">
+  <title>Right Ads — Advertising and printing studio, Miryalaguda</title>
   <link rel="icon" href="./assets/right-ads-logo.webp" type="image/webp">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,274 +14,291 @@
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
-  <div class="grain" aria-hidden="true"></div>
-  <div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
+  <a class="skip" href="#services" data-i18n="nav.skip">Skip to content</a>
 
-  <div class="announcement"><span class="live-dot"></span><span id="announce-main">DESIGN · PRINT · INSTALL</span><span class="announce-right"><span id="announce-side">BUILT TO BE SEEN</span> <span>↗</span></span></div>
+  <div class="topbar">
+    <span class="topbar-dot" aria-hidden="true"></span>
+    <span data-i18n="topbar.main">DESIGN · PRINT · INSTALL</span>
+    <span class="topbar-side" data-i18n="topbar.side">MIRYALAGUDA, TELANGANA</span>
+  </div>
 
   <header class="site-header" id="top">
-    <a href="#top" class="brand" aria-label="Right Ads home">
-      <img class="brand-logo" src="./assets/right-ads-logo.webp" width="46" height="46" alt="Right Ads — Right choice to Advertise with Us">
-      <span class="brand-name">RIGHT<span>·</span>ADS</span>
+    <a class="brand" href="#top" aria-label="Right Ads">
+      <img class="brand-logo" src="./assets/right-ads-logo.webp" width="44" height="44" alt="Right Ads logo">
+      <span class="brand-text"><b>RIGHT ADS</b><small>PRINT · SIGNS · GIFTS</small></span>
     </a>
-    <nav class="main-nav" aria-label="Main navigation">
-      <a href="#services">What we make</a><a href="#process">How it works</a><a href="#work">Image library</a><a href="#location">Visit the studio</a>
+
+    <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+      <a href="#services" data-i18n="nav.services">Services</a>
+      <a href="#objects" data-i18n="nav.objects">All objects</a>
+      <a href="#process" data-i18n="nav.process">How we work</a>
+      <a href="#gallery" data-i18n="nav.gallery">Image library</a>
+      <a href="#studio" data-i18n="nav.studio">Studio</a>
     </nav>
-    <div class="language-switcher" role="group" aria-label="Choose language">
-      <button type="button" data-language="en" aria-pressed="true">EN</button><button type="button" data-language="hi" aria-pressed="false">हिन्दी</button><button type="button" data-language="te" aria-pressed="false">తెలుగు</button>
+
+    <div class="lang-switch" role="group" aria-label="Language">
+      <button type="button" data-language="en" aria-pressed="true">EN</button>
+      <button type="button" data-language="hi" aria-pressed="false">हिन्दी</button>
+      <button type="button" data-language="te" aria-pressed="false">తెలుగు</button>
     </div>
-    <a class="header-cta" data-call href="tel:+919030973699"><span>Talk to a human</span><b>↗</b></a>
-    <button class="menu-toggle" aria-label="Open menu" aria-expanded="false"><i></i><i></i></button>
+
+    <a class="header-wa" data-wa="header" href="#" target="_blank" rel="noreferrer">
+      <span class="wa-glyph" aria-hidden="true">◔</span><span data-i18n="actions.whatsapp">WhatsApp us</span>
+    </a>
+    <a class="header-call" data-call href="#" aria-label="Call the studio"><svg class="icon-phone" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8c1.4 2.8 3.8 5.2 6.6 6.6l2.2-2.2c.3-.3.7-.4 1.1-.2 1.2.4 2.5.6 3.8.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.6.6 3.8.1.4 0 .8-.2 1.1l-2.3 1.9z"/></svg></a>
+    <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Open menu"><i></i><i></i></button>
   </header>
 
   <main>
-    <section class="hero wrap">
-      <div class="hero-copy">
-        <div class="eyebrow"><span>01 / FULL-SERVICE PRINT STUDIO</span><span class="eyebrow-line"></span><span>EST. FOR IMPACT</span></div>
-        <h1>Your vision.<br><span class="headline-accent">Out in the world.</span></h1>
-        <p class="hero-lede">From first sketch to final install, we make physical brand experiences impossible to miss.</p>
-        <div class="hero-actions">
-          <a class="button button-acid" href="#inquiry">Start a project <span>↗</span></a>
-          <a class="text-link" data-call href="tel:+919030973699"><span class="phone-icon">↗</span> Call our studio</a>
-        </div>
-        <button class="hero-listen" id="hero-listen" type="button">
-          <span class="hero-listen-wave" aria-hidden="true">◖))</span>
-          <span id="hero-listen-label">తెలుగులో వినండి — Listen to this site in Telugu</span>
-        </button>
-        <div class="hero-foot"><span>ONE CREATIVE TEAM.<br>FROM CONCEPT TO COMPLETION.</span><span class="hero-index">SCROLL TO EXPLORE ↓</span></div>
-      </div>
-      <div class="hero-stage" aria-label="Interactive 3D product preview">
-        <div class="stage-topline"><span><i class="live-dot"></i> LIVE PRODUCT PREVIEW</span><span>DRAG TO ROTATE</span></div>
-        <div class="stage-grid" aria-hidden="true"></div>
-        <div id="product-viewer" class="product-viewer">
-          <div class="viewer-loading"><span class="loader"></span><span>BUILDING YOUR PREVIEW</span></div>
-          <div class="viewer-fallback" aria-hidden="true">
-            <div class="fallback-showcase"><img id="fallback-product-image" src="./assets/hoarding-billboard-01.webp" width="561" height="449" alt=""><span id="fallback-product-title">HOARDINGS · REAL-WORLD REFERENCE</span></div>
-            <div class="fallback-leg left"></div><div class="fallback-leg right"></div>
+    <section class="hero">
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow"><span data-i18n="hero.eyebrow">01 / FULL-SERVICE ADVERTISING STUDIO</span><i></i><span data-i18n="hero.eyebrowEnd">SINCE MIRYALAGUDA</span></p>
+          <h1 data-i18n-html="hero.title">Advertise anything.<br><span class="grad-text">Any physical object.</span></h1>
+          <p class="hero-lede" data-i18n="hero.lede">Hoardings, banners, glow signs, ID cards, brochures, mugs, standees. One studio designs it, prints it and installs it.</p>
+          <ul class="hero-trust">
+            <li data-i18n="hero.trust.0">Design + print + install</li>
+            <li data-i18n="hero.trust.1">One team, one bill</li>
+            <li data-i18n="hero.trust.2">Local delivery and fitting</li>
+          </ul>
+          <div class="hero-actions">
+            <a class="btn btn-wa" data-wa="hero" href="#" target="_blank" rel="noreferrer"><span class="wa-glyph" aria-hidden="true">◔</span><span data-i18n="actions.quote">Get a quote on WhatsApp</span></a>
+            <a class="btn btn-ghost" data-call href="#"><svg class="icon-phone" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8c1.4 2.8 3.8 5.2 6.6 6.6l2.2-2.2c.3-.3.7-.4 1.1-.2 1.2.4 2.5.6 3.8.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.6.6 3.8.1.4 0 .8-.2 1.1l-2.3 1.9z"/></svg><span data-i18n="actions.call">Call the studio</span></a>
+          </div>
+          <div class="audio-row">
+            <button class="audio-btn" type="button" data-guide-play="te"><span class="audio-icon" aria-hidden="true">▶</span><span data-i18n="footer.listenTe">తెలుగు గైడ్</span></button>
+            <button class="audio-btn" type="button" data-guide-play="en"><span class="audio-icon" aria-hidden="true">▶</span><span data-i18n="footer.listenEn">ENGLISH GUIDE</span></button>
+            <button class="audio-btn" type="button" data-guide-play="hi"><span class="audio-icon" aria-hidden="true">▶</span><span data-i18n="footer.listenHi">हिन्दी गाइड</span></button>
           </div>
         </div>
-        <div class="stage-light light-one"></div><div class="stage-light light-two"></div>
-        <div class="product-caption"><span class="caption-num" id="product-number">01</span><div><strong id="product-name">BLACKLIGHT BOARD</strong><small id="product-desc">NIGHT-TIME, TURNED UP.</small></div><span class="caption-arrow">↗</span></div>
-        <label class="product-picker"><span id="product-picker-label">EXPLORE ALL SERVICES IN 3D</span><select id="product-select" aria-label="Choose a 3D service preview"></select></label>
-        <figure class="product-reference">
-          <img id="product-reference-image" src="./assets/hoarding-billboard-01.webp" width="561" height="449" loading="lazy" decoding="async" alt="Reference photo for hoardings">
-          <figcaption><small id="product-reference-label">REAL-WORLD REFERENCE</small><strong id="product-reference-name">Hoardings</strong></figcaption>
+
+        <div class="hero-stage">
+          <div class="stage-bar">
+            <span><i class="stage-dot"></i><span data-i18n="hero.live">LIVE 3D PREVIEW</span></span>
+            <span data-i18n="hero.drag">DRAG TO ROTATE</span>
+          </div>
+          <div class="stage-view" id="product-viewer">
+            <div class="viewer-loading" id="viewer-loading"><span class="spinner"></span><span data-i18n="hero.loading">BUILDING YOUR PREVIEW</span></div>
+            <div class="viewer-fallback" aria-hidden="true">
+              <img id="fallback-product-image" src="./assets/hoarding-billboard-01.webp" width="561" height="449" alt="">
+              <span id="fallback-product-title">HOARDINGS</span>
+            </div>
+          </div>
+          <div class="stage-foot">
+            <div class="stage-title"><span id="product-number">01</span><div><strong id="product-name">Hoardings</strong><small id="product-desc">BIG FORMAT. BUILT TO LAST.</small></div></div>
+            <a class="stage-wa" data-wa-product id="product-wa" href="#" target="_blank" rel="noreferrer"><span class="wa-glyph" aria-hidden="true">◔</span><span data-i18n="hero.ask">Ask price for this</span></a>
+          </div>
+          <label class="stage-picker">
+            <span data-i18n="hero.picker">CHOOSE AN OBJECT TO SEE IN 3D</span>
+            <select id="product-select" aria-label="Choose an object to see in 3D"></select>
+          </label>
+          <figure class="stage-ref">
+            <img id="product-reference-image" src="./assets/hoarding-billboard-01.webp" width="561" height="449" loading="lazy" decoding="async" alt="">
+            <figcaption><small data-i18n="hero.reference">SUPPLIED EXAMPLE PHOTO</small><strong id="product-reference-name">Hoardings</strong></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>HOARDINGS</span><b>·</b><span>GLOW SIGNS</span><b>·</b><span>VEHICLE BRANDING</span><b>·</b><span>ID CARDS</span><b>·</b><span>BROCHURES</span><b>·</b><span>MUGS</span><b>·</b><span>STANDEES</span><b>·</b>
+        <span>HOARDINGS</span><b>·</b><span>GLOW SIGNS</span><b>·</b><span>VEHICLE BRANDING</span><b>·</b><span>ID CARDS</span><b>·</b><span>BROCHURES</span><b>·</b><span>MUGS</span><b>·</b><span>STANDEES</span><b>·</b>
+      </div>
+    </div>
+
+    <section class="section" id="services">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="eyebrow"><span data-i18n="services.eyebrow">02 / WHAT WE MAKE</span><i></i><span data-i18n="services.eyebrowEnd">SIX CATEGORIES</span></p>
+          <h2 data-i18n-html="services.title">Every object,<br><span class="grad-text">made to be seen.</span></h2>
+          <p class="section-lede" data-i18n="services.intro">Pick a category. Every item has its own WhatsApp button.</p>
+        </header>
+        <div class="service-grid" id="service-grid"></div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="objects">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="eyebrow"><span data-i18n="objects.eyebrow">03 / THE FULL LIST</span><i></i><span data-i18n="objects.eyebrowEnd">ONE BUTTON PER OBJECT</span></p>
+          <h2 data-i18n-html="objects.title">Pick your object.<br><span class="grad-text">Send one message.</span></h2>
+          <p class="section-lede" data-i18n="objects.intro">The complete list we print and install.</p>
+        </header>
+        <div class="object-list" id="object-list"></div>
+        <p class="note"><span aria-hidden="true">✳</span> <span data-i18n="objects.note">Do you need something that is not on this list? Send a photo on WhatsApp.</span> <a data-wa-extra="other" href="#" target="_blank" rel="noreferrer"><span data-i18n="actions.ask">Ask price on WhatsApp</span> ↗</a></p>
+      </div>
+    </section>
+
+    <section class="section" id="process">
+      <div class="wrap">
+        <header class="section-head">
+          <p class="eyebrow"><span data-i18n="process.eyebrow">04 / HOW WE WORK</span></p>
+          <h2 data-i18n-html="process.title">One studio.<br><span class="grad-text">Four clear steps.</span></h2>
+          <p class="section-lede" data-i18n="process.intro">No design shop, printer and fitter to chase.</p>
+        </header>
+        <ol class="steps">
+          <li class="step"><span class="step-num">01</span><h3 data-i18n="process.steps.0.title">Send the idea</h3><p data-i18n="process.steps.0.text">Send a reference photo on WhatsApp.</p><span class="step-tag" data-i18n="process.steps.0.link">PRICE FIRST</span></li>
+          <li class="step"><span class="step-num">02</span><h3 data-i18n="process.steps.1.title">See it in 3D</h3><p data-i18n="process.steps.1.text">We show the artwork on the object.</p><span class="step-tag" data-i18n="process.steps.1.link">NO GUESSWORK</span></li>
+          <li class="step"><span class="step-num">03</span><h3 data-i18n="process.steps.2.title">Print it</h3><p data-i18n="process.steps.2.text">Colour proof, then print.</p><span class="step-tag" data-i18n="process.steps.2.link">CHECKED BY HAND</span></li>
+          <li class="step"><span class="step-num">04</span><h3 data-i18n="process.steps.3.title">Install it</h3><p data-i18n="process.steps.3.text">Our team fixes it.</p><span class="step-tag" data-i18n="process.steps.3.link">READY TO USE</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="gallery">
+      <div class="wrap">
+        <header class="section-head section-head-row">
+          <div>
+            <p class="eyebrow"><span data-i18n="gallery.eyebrow">05 / IMAGE LIBRARY</span><i></i><span data-i18n="gallery.eyebrowEnd">SUPPLIED REFERENCES</span></p>
+            <h2 data-i18n-html="gallery.title">Print you<br><span class="grad-text">can hold.</span></h2>
+          </div>
+          <a class="btn btn-ghost" data-wa="gallery" href="#" target="_blank" rel="noreferrer"><span class="wa-glyph" aria-hidden="true">◔</span><span data-i18n="gallery.cta">Ask about a photo</span></a>
+        </header>
+        <div class="gallery" id="reference-grid"></div>
+        <p class="note"><span aria-hidden="true">↗</span> <span data-i18n="gallery.note">These are supplied reference images.</span></p>
+      </div>
+    </section>
+
+    <section class="section" id="studio">
+      <div class="wrap studio">
+        <div class="studio-copy">
+          <p class="eyebrow"><span data-i18n="studio.eyebrow">06 / THE STUDIO</span></p>
+          <h2 data-i18n-html="studio.title">Visit the<br><span class="grad-text">Right Ads studio.</span></h2>
+          <p class="section-lede" data-i18n="studio.intro">Come and see print samples.</p>
+          <dl class="studio-details">
+            <dt data-i18n="studio.addressLabel">STUDIO ADDRESS</dt>
+            <dd data-i18n-html="studio.address">Lalitha Theatre Road,<br>Miryalaguda, Telangana 508207, India</dd>
+            <dt data-i18n="studio.hoursLabel">OPENING HOURS</dt>
+            <dd data-i18n="studio.hours">Monday to Saturday, 9:30 am to 8:30 pm</dd>
+            <dt data-i18n="studio.codeLabel">GOOGLE PLUS CODE</dt>
+            <dd><span data-i18n="studio.code">VHC7+X4</span></dd>
+          </dl>
+          <div class="studio-actions">
+            <a class="btn btn-primary" id="map-google" href="#" target="_blank" rel="noopener noreferrer"><span data-i18n="studio.google">Open Google Maps</span> ↗</a>
+            <a class="btn btn-ghost" id="map-apple" href="#" target="_blank" rel="noopener noreferrer"><span data-i18n="studio.apple">Open Apple Maps</span> ↗</a>
+            <a class="btn btn-wa" data-wa="studio" href="#" target="_blank" rel="noreferrer"><span class="wa-glyph" aria-hidden="true">◔</span><span data-i18n="studio.whatsapp">Message the studio</span></a>
+          </div>
+        </div>
+        <figure class="studio-photo">
+          <img src="./assets/right-ads-studio.webp" width="852" height="1316" loading="lazy" decoding="async" alt="Right Ads studio on Lalitha Theatre Road in Miryalaguda">
+          <figcaption>RIGHT ADS · MIRYALAGUDA</figcaption>
         </figure>
-        <span class="stage-stamp">DESIGNED TO<br>SHOW UP.</span>
-      </div>
-      <div class="hero-side-note"><span>PRINT WITH PURPOSE</span><i></i><span>INSTALL WITH PRECISION</span></div>
-    </section>
-
-    <section class="ticker" aria-label="Our services">
-      <div class="ticker-track"><span>GOOD IDEAS DESERVE TO GO BIG</span><b>✳</b><span>DESIGN THAT GETS NOTICED</span><b>✳</b><span>PRINT MADE TO LAST</span><b>✳</b><span>GOOD IDEAS DESERVE TO GO BIG</span><b>✳</b><span>DESIGN THAT GETS NOTICED</span><b>✳</b><span>PRINT MADE TO LAST</span><b>✳</b></div>
-    </section>
-
-    <section class="services section-pad wrap" id="services">
-      <div class="section-heading">
-        <div>
-          <div class="eyebrow"><span>02 / WHAT WE MAKE</span><span class="eyebrow-line"></span><span>MADE FOR REAL LIFE</span></div>
-          <h2>Big ideas.<br><span class="muted-heading">Made tangible.</span></h2>
-        </div>
-        <p>From street-level statements to the details inside your office, every piece is made to work hard in the real world.</p>
-      </div>
-      <div class="service-grid">
-        <article class="service-card">
-          <div class="service-art">
-            <img class="service-photo" data-service-image="outdoor" src="./assets/hoarding-billboard-01.webp" width="561" height="449" loading="lazy" decoding="async" alt="Outdoor billboard advertising example">
-            <span class="art-label">01 / OUTDOOR ADVERTISING</span>
-          </div>
-          <div class="service-info">
-            <div><span class="service-index">01</span><h3>Large-scale<br>outdoor advertising</h3></div>
-            <ul><li>Hoardings</li><li>Blacklight boards</li><li>Auto rickshaw advertisements</li></ul>
-            <span class="card-arrow">↗</span>
-          </div>
-        </article>
-        <article class="service-card">
-          <div class="service-art">
-            <img class="service-photo" data-service-image="signage" src="./assets/vinyl-banner.webp" width="242" height="193" loading="lazy" decoding="async" alt="Printed vinyl banner example">
-            <span class="art-label">02 / COMMERCIAL SIGNAGE</span>
-          </div>
-          <div class="service-info">
-            <div><span class="service-index">02</span><h3>Commercial &<br>premium signage</h3></div>
-            <ul><li>Flex and vinyl printing</li><li>Flute boards</li><li>One-way vision stickering</li><li>Digital wall stickers</li></ul>
-            <span class="card-arrow">↗</span>
-          </div>
-        </article>
-        <article class="service-card">
-          <div class="service-art">
-            <img class="service-photo" data-service-image="stationery" src="./assets/school-id-cards.webp" width="511" height="405" loading="lazy" decoding="async" alt="School identification cards example">
-            <span class="art-label">03 / CORPORATE & EDUCATION</span>
-          </div>
-          <div class="service-info">
-            <div><span class="service-index">03</span><h3>Corporate &<br>educational stationery</h3></div>
-            <ul><li>School and business ID cards</li><li>Office files</li><li>School book labels</li></ul>
-            <span class="card-arrow">↗</span>
-          </div>
-        </article>
-        <article class="service-card">
-          <div class="service-art">
-            <img class="service-photo" data-service-image="promotion" src="./assets/brochure-catalogues.webp" width="500" height="395" loading="lazy" decoding="async" alt="Printed promotional brochures example">
-            <span class="art-label">04 / MARKETING & PROMOTION</span>
-          </div>
-          <div class="service-info">
-            <div><span class="service-index">04</span><h3>Marketing &<br>promotional material</h3></div>
-            <ul><li>Multi-color offset printing</li><li>Brochures and pamphlets</li><li>Calendars, keychains, bill books</li></ul>
-            <span class="card-arrow">↗</span>
-          </div>
-        </article>
-      </div>
-      <div class="service-note"><span class="note-star">✳</span> <span class="service-note-prefix">NEED SOMETHING ELSE?</span> <a href="#inquiry">TELL US WHAT YOU'RE THINKING <span>↗</span></a></div>
-    </section>
-
-    <section class="process-band" id="process">
-      <div class="wrap process-inner">
-        <div class="process-intro">
-          <div class="eyebrow"><span>03 / NO LOOSE ENDS</span></div>
-          <h2>One team.<br><em>Every step.</em></h2>
-          <p>Clear communication, thoughtful craft, and a finished result you can stand behind.</p>
-        </div>
-        <div class="process-steps">
-          <article class="process-step"><span class="step-number">01 <i>✳</i></span><h3>Design it<br>in 3D.</h3><p>See the idea take shape before a single sheet is printed.</p><span class="step-link">YOUR VISION, VISUALISED <b>↗</b></span></article>
-          <article class="process-step"><span class="step-number">02 <i>✳</i></span><h3>Print it<br>beautifully.</h3><p>Premium materials, vivid colour, and a finish built to last.</p><span class="step-link">CRAFT YOU CAN FEEL <b>↗</b></span></article>
-          <article class="process-step"><span class="step-number">03 <i>✳</i></span><h3>Install it<br>with care.</h3><p>Our crew handles the on-site details, right through to the final check.</p><span class="step-link">READY FOR THE REAL WORLD <b>↗</b></span></article>
-        </div>
       </div>
     </section>
 
-    <section class="work section-pad wrap" id="work">
-      <div class="section-heading work-heading">
-        <div>
-          <div class="eyebrow"><span>04 / IMAGE LIBRARY</span><span class="eyebrow-line"></span><span>SUPPLIED REFERENCES</span></div>
-          <h2>Print made<br><span class="muted-heading">visible.</span></h2>
+    <section class="section section-form" id="inquiry">
+      <div class="wrap form-layout">
+        <div class="form-copy">
+          <p class="eyebrow"><span data-i18n="form.eyebrow">07 / PROJECT STARTER</span><i></i><span data-i18n="form.eyebrowEnd">BUILD A MESSAGE</span></p>
+          <h2 data-i18n-html="form.title">What do you<br><span class="grad-text">need printed?</span></h2>
+          <p class="section-lede" data-i18n="form.intro">Fill what you know.</p>
+          <p class="form-callout"><span data-i18n="form.callout">NO BRIEF TOO SMALL.</span> <a data-call href="#"><span data-i18n="form.call">Prefer to talk?</span> ↗</a></p>
         </div>
-        <a class="text-link work-link" href="#inquiry">MAKE SOMETHING WITH US <span>↗</span></a>
-      </div>
-      <div class="reference-grid">
-        <figure><img src="./assets/hoarding-billboard-01.webp" width="561" height="449" loading="lazy" decoding="async" alt="Billboard mockup example"><figcaption>Hoarding / Billboard</figcaption></figure>
-        <figure><img src="./assets/hoarding-billboard-02.webp" width="600" height="478" loading="lazy" decoding="async" alt="Outdoor billboard design example"><figcaption>Outdoor Campaign</figcaption></figure>
-        <figure><img src="./assets/street-hoarding-03.webp" width="600" height="478" loading="lazy" decoding="async" alt="Street hoarding example"><figcaption>Street Hoarding</figcaption></figure>
-        <figure><img src="./assets/vinyl-banner.webp" width="242" height="193" loading="lazy" decoding="async" alt="Vinyl banner example"><figcaption>Vinyl Banner</figcaption></figure>
-        <figure><img src="./assets/wide-format-printing.webp" width="516" height="417" loading="lazy" decoding="async" alt="Large format printing process example"><figcaption>Large Format Print</figcaption></figure>
-        <figure><img src="./assets/flex-banner.webp" width="553" height="443" loading="lazy" decoding="async" alt="Flex banner example"><figcaption>Flex Banner</figcaption></figure>
-        <figure><img src="./assets/business-id-lanyard.webp" width="563" height="452" loading="lazy" decoding="async" alt="Business ID card and lanyard example"><figcaption>Business ID & Lanyard</figcaption></figure>
-        <figure><img src="./assets/school-id-cards.webp" width="511" height="405" loading="lazy" decoding="async" alt="School ID card examples"><figcaption>School ID Cards</figcaption></figure>
-        <figure><img src="./assets/brochure-folded-mockup.webp" width="580" height="464" loading="lazy" decoding="async" alt="Folded brochure example"><figcaption>Folded Brochure</figcaption></figure>
-        <figure><img src="./assets/promotional-print-items.webp" width="225" height="183" loading="lazy" decoding="async" alt="Promotional printed items example"><figcaption>Promotional Print</figcaption></figure>
-        <figure><img src="./assets/printed-keychain.webp" width="500" height="400" loading="lazy" decoding="async" alt="Printed keychain example"><figcaption>Custom Keychain</figcaption></figure>
-        <figure><img src="./assets/brochure-catalogues.webp" width="500" height="395" loading="lazy" decoding="async" alt="Printed brochure and catalogue examples"><figcaption>Brochures & Catalogues</figcaption></figure>
-        <figure><img src="./assets/offset-printing.webp" width="554" height="443" loading="lazy" decoding="async" alt="Offset printing example"><figcaption>Offset Printing</figcaption></figure>
-      </div>
-      <p class="portfolio-hint"><span>↗</span> These are supplied reference images, not a claim that they are completed Right Ads projects. Replace them with your own service photos as you add them to <code>assets/</code>.</p>
-    </section>
-
-    <section class="inquiry-section" id="inquiry">
-      <div class="wrap inquiry-layout">
-        <div class="inquiry-copy">
-          <div class="eyebrow"><span>05 / YOUR MOVE</span><span class="eyebrow-line"></span><span>LET'S GET IT MADE</span></div>
-          <h2>What are we<br><em>making?</em></h2>
-          <p>Tell us the basics. We’ll turn it into a clear brief you can send straight to our studio.</p>
-          <div class="inquiry-callout"><span>NO BRIEF TOO BIG OR TOO EARLY.</span><a data-call href="tel:+919030973699">PREFER A CALL? <b>↗</b></a></div>
-        </div>
-        <form class="inquiry-form" id="inquiry-form">
-          <div class="form-topline"><span>PROJECT STARTER</span><span>FILL IN WHAT YOU KNOW ✳</span></div>
-          <label>Your name<input name="name" autocomplete="name" placeholder="How should we address you?" required></label>
-          <label>What do you need?<select name="service" required><option value="" disabled selected>Pick a service</option></select></label>
+        <form class="form" id="inquiry-form" novalidate>
+          <div class="form-top"><span data-i18n="form.top">PROJECT STARTER</span><span data-i18n="form.helper">FILL IN WHAT YOU KNOW ✳</span></div>
+          <label><span data-i18n="form.labels.0">Your name</span><input name="name" autocomplete="name" placeholder="Your name" required></label>
+          <label><span data-i18n="form.labels.1">What do you need?</span><select name="service" required><option value="" disabled selected>Pick an object</option></select></label>
           <div class="form-row">
-            <label>Quantity <span class="optional">OPTIONAL</span><input name="quantity" inputmode="numeric" placeholder="e.g. 250"></label>
-            <label>When do you need it? <span class="optional">OPTIONAL</span><select name="timeline"><option value="" selected>Choose a timeline</option><option>As soon as possible</option><option>Within 2 weeks</option><option>Within a month</option><option>I'm planning ahead</option></select></label>
+            <label><span data-i18n="form.labels.2">Quantity</span><input name="quantity" inputmode="numeric"></label>
+            <label><span data-i18n="form.labels.3">When do you need it?</span><select name="timeline"><option value="" selected>Choose</option></select></label>
           </div>
-          <label>Anything else? <span class="optional">OPTIONAL</span><textarea name="notes" rows="3" placeholder="Size, location, a rough idea — it all helps."></textarea></label>
-          <div class="form-actions"><button class="button button-acid" type="submit">Build my WhatsApp brief <span>↗</span></button><button class="copy-brief" type="button" id="copy-brief">Copy brief</button></div>
+          <label><span data-i18n="form.labels.4">Anything else?</span><textarea name="notes" rows="3"></textarea></label>
+          <div class="form-actions">
+            <button class="btn btn-wa" type="submit"><span class="wa-glyph" aria-hidden="true">◔</span><span data-i18n="form.submit">Send on WhatsApp</span></button>
+            <button class="btn btn-quiet" type="button" id="copy-brief"><span data-i18n="form.copy">Copy the message</span></button>
+          </div>
           <p class="form-feedback" id="form-feedback" aria-live="polite"></p>
-          <p class="form-privacy">YOUR DETAILS ARE ONLY USED TO RESPOND TO THIS ENQUIRY.</p>
+          <p class="form-privacy" data-i18n="form.privacy">YOUR DETAILS ARE ONLY USED TO ANSWER THIS ENQUIRY.</p>
         </form>
+      </div>
+    </section>
+
+    <section class="closing">
+      <div class="wrap closing-inner">
+        <div>
+          <p class="eyebrow"><span data-i18n="closing.eyebrow">ONE MESSAGE IS ALL IT TAKES</span></p>
+          <h2 data-i18n-html="closing.title">Tell us the object.<br><span>We will price it.</span></h2>
+          <p data-i18n="closing.note">Send the size, the quantity and a photo.</p>
+        </div>
+        <div class="closing-actions">
+          <a class="btn btn-wa btn-lg" data-wa="closing" href="#" target="_blank" rel="noreferrer"><span class="wa-glyph" aria-hidden="true">◔</span><span data-i18n="actions.whatsapp">WhatsApp us</span></a>
+          <a class="btn btn-ghost btn-lg" data-call href="#"><svg class="icon-phone" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8c1.4 2.8 3.8 5.2 6.6 6.6l2.2-2.2c.3-.3.7-.4 1.1-.2 1.2.4 2.5.6 3.8.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.6.6 3.8.1.4 0 .8-.2 1.1l-2.3 1.9z"/></svg><span data-i18n="actions.call">Call the studio</span></a>
+        </div>
       </div>
     </section>
   </main>
 
-  <section class="location-section" id="location" aria-labelledby="location-title">
-    <div class="wrap location-layout">
-      <div class="location-copy">
-        <div class="eyebrow"><span id="location-eyebrow">06 / VISIT THE STUDIO</span><span class="eyebrow-line"></span><span id="location-eyebrow-end">OPEN DIRECTIONS</span></div>
-        <h2 id="location-title">Visit the<br><em>Right Ads studio.</em></h2>
-        <p class="location-intro" id="location-intro">Come by and meet us in Miryalaguda. Tap a map option for directions.</p>
-        <div class="location-details">
-          <span class="location-label" id="location-address-label">STUDIO ADDRESS</span>
-          <address>Lalitha Theatre Road,<br>Miryalaguda, Telangana 508207, India</address>
-          <span class="location-label" id="location-code-label">GOOGLE MAPS PLUS CODE</span>
-          <p class="location-code">VHC7+X4 <span>· Miryalaguda, Telangana, India</span></p>
-        </div>
-        <div class="location-actions">
-          <a class="map-link map-google" id="map-google" href="https://www.google.com/maps/dir/?api=1&amp;destination=VHC7%2BX4%20Miryalaguda%2C%20Telangana%20508207%2C%20India" target="_blank" rel="noopener noreferrer">OPEN GOOGLE MAPS <span>↗</span></a>
-          <a class="map-link map-apple" id="map-apple" href="https://maps.apple.com/?daddr=Lalitha%20Theatre%20Road%2C%20Miryalaguda%2C%20Telangana%20508207%2C%20India" target="_blank" rel="noopener noreferrer">OPEN APPLE MAPS <span>↗</span></a>
-        </div>
-      </div>
-      <figure class="location-photo">
-        <img src="./assets/right-ads-studio.webp" width="852" height="1316" loading="lazy" decoding="async" alt="Right Ads studio storefront on Lalitha Theatre Road in Miryalaguda">
-        <figcaption><span>RIGHT ADS · MIRYALAGUDA</span><span>YOUR LOCAL PRINT STUDIO</span></figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <section class="closing-cta" aria-labelledby="closing-title">
-    <div class="wrap closing-cta-inner">
-      <div class="closing-copy">
-        <span class="closing-eyebrow" id="closing-eyebrow">YOUR IDEA, OUT IN THE WORLD</span>
-        <h2 id="closing-title" lang="en">RIGHT CHOICE TO<br><span>ADVERTISE WITH US.</span></h2>
-        <p id="closing-note">Let’s make something people remember.</p>
-      </div>
-      <div class="closing-orbit" aria-hidden="true"><span class="orbit-ring orbit-ring-one"></span><span class="orbit-ring orbit-ring-two"></span><span class="orbit-core">RIGHT<br><b>ADS</b></span><span class="orbit-spark">✳</span></div>
-    </div>
-  </section>
-
   <footer class="site-footer">
     <div class="wrap footer-main">
-      <a href="#top" class="brand footer-brand"><img class="brand-logo" src="./assets/right-ads-logo.webp" width="88" height="88" loading="lazy" alt="Right Ads logo"><span class="brand-name">RIGHT<span>·</span>ADS</span></a>
-      <div class="footer-tagline">MADE HERE.<br>MEANT TO BE SEEN.</div>
-      <div class="footer-contact">
-        <span>LET'S MAKE A GOOD IMPRESSION.</span>
-        <a data-call href="tel:+919030973699">CALL THE STUDIO <b>↗</b></a>
-        <a data-whatsapp href="https://wa.me/919494335699" target="_blank" rel="noreferrer">WHATSAPP US <b>↗</b></a>
+      <div class="footer-brand">
+        <img class="brand-logo" src="./assets/right-ads-logo.webp" width="56" height="56" loading="lazy" alt="Right Ads logo">
+        <p data-i18n-html="footer.tagline">MADE HERE.<br>MEANT TO BE SEEN.</p>
       </div>
-      <div class="footer-guide">
-        <span>LISTEN IN YOUR LANGUAGE</span>
-        <button class="footer-guide-btn" type="button" data-guide-play="te">తెలుగు గైడ్ <b>▶</b></button>
-        <button class="footer-guide-btn" type="button" data-guide-play="en">ENGLISH GUIDE <b>▶</b></button>
+      <div class="footer-col">
+        <h3 data-i18n="footer.contact">TALK TO THE STUDIO</h3>
+        <a data-call href="#" data-i18n="footer.call">CALL</a>
+        <a data-wa="footer" href="#" target="_blank" rel="noreferrer" data-i18n="footer.whatsapp">WHATSAPP</a>
+        <a id="footer-map" href="#" target="_blank" rel="noopener noreferrer" data-i18n="actions.map">Get directions</a>
+      </div>
+      <div class="footer-col">
+        <h3 data-i18n="footer.guide">AUDIO GUIDE</h3>
+        <button class="footer-audio" type="button" data-guide-play="te">▶ <span data-i18n="footer.listenTe">తెలుగు గైడ్</span></button>
+        <button class="footer-audio" type="button" data-guide-play="en">▶ <span data-i18n="footer.listenEn">ENGLISH GUIDE</span></button>
+        <button class="footer-audio" type="button" data-guide-play="hi">▶ <span data-i18n="footer.listenHi">हिन्दी गाइड</span></button>
+      </div>
+      <div class="footer-col">
+        <h3 data-i18n="topbar.side">MIRYALAGUDA, TELANGANA</h3>
+        <p class="footer-small">Lalitha Theatre Road<br>Miryalaguda 508207</p>
+        <p class="footer-small" id="year-line">© <span id="year"></span> RIGHT ADS</p>
       </div>
     </div>
-    <div class="wrap footer-bottom"><span>© <span id="year"></span> RIGHT ADS PRINT STUDIO</span><span>GOOD WORK. DONE PROPERLY.</span><a href="#top">BACK TO TOP ↑</a></div>
+    <div class="wrap footer-bottom">
+      <span data-i18n="footer.rights">Design, print and installation by Right Ads.</span>
+      <a href="#top" data-i18n="footer.back">Back to top</a>
+    </div>
   </footer>
 
-  <a class="floating-whatsapp" data-whatsapp href="https://wa.me/919494335699" target="_blank" rel="noreferrer" aria-label="Chat with us on WhatsApp"><span class="wa-icon">◔</span><span>LET'S CHAT</span></a>
+  <a class="float-wa" data-wa="float" href="#" target="_blank" rel="noreferrer" aria-label="WhatsApp">
+    <span class="wa-glyph" aria-hidden="true">◔</span><span class="float-wa-text" data-i18n="actions.whatsapp">WhatsApp us</span>
+  </a>
 
-  <aside class="voice-assistant" aria-label="Voice website assistant">
-    <section class="voice-panel" id="voice-panel" aria-labelledby="voice-title" hidden>
-      <div class="voice-panel-head">
-        <div><span class="voice-kicker" id="voice-kicker">RIGHT ADS · GUIDE</span><h2 id="voice-title">Need a hand?</h2></div>
-        <button class="voice-close" id="voice-close" type="button" aria-label="Close voice help">×</button>
-      </div>
-      <p class="voice-description" id="voice-description">Listen to a quick guide or ask for a section in English, Hindi or Telugu.</p>
-      <p class="voice-instructions" id="voice-instructions">Tap “Speak guide”, then listen. No microphone is needed for the guide.</p>
-      <p class="voice-examples" id="voice-examples">“Show services” · “3D hoarding” · “Open gallery” · “WhatsApp”</p>
-      <audio id="voice-audio" preload="none" playsinline></audio>
-      <div class="voice-progress" aria-hidden="true"><span id="voice-progress-bar"></span></div>
-      <div class="voice-actions">
-        <button type="button" class="voice-action voice-speak" id="voice-speak"><span>▶</span><span id="voice-speak-label">Speak guide</span></button>
-        <button type="button" class="voice-action voice-listen" id="voice-listen"><span>◉</span><span id="voice-listen-label">Voice command</span></button>
-        <button type="button" class="voice-action voice-stop" id="voice-stop" aria-label="Stop voice">■</button>
-      </div>
-      <p class="voice-status" id="voice-status" aria-live="polite"></p>
-      <div class="voice-command-chips">
-        <button type="button" data-voice-command="services" id="voice-services">Services</button>
-        <button type="button" data-voice-command="3d" id="voice-3d">3D view</button>
-        <button type="button" data-voice-command="gallery" id="voice-work">Gallery</button>
-        <button type="button" data-voice-command="whatsapp" id="voice-whatsapp">WhatsApp</button>
-        <button type="button" class="voice-chip-guide" data-guide-play="te">తెలుగు ఆడియో ▶</button>
-        <a data-call href="tel:+919030973699" id="voice-call">Call ↗</a>
-      </div>
-    </section>
-    <button class="voice-toggle" id="voice-toggle" type="button" aria-expanded="false" aria-controls="voice-panel"><span class="voice-wave" aria-hidden="true">◖))</span><span id="voice-toggle-label">Voice help</span></button>
+  <div class="mobile-bar" aria-label="Quick actions">
+    <a data-call href="#"><svg class="icon-phone" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8c1.4 2.8 3.8 5.2 6.6 6.6l2.2-2.2c.3-.3.7-.4 1.1-.2 1.2.4 2.5.6 3.8.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.6.6 3.8.1.4 0 .8-.2 1.1l-2.3 1.9z"/></svg><span data-i18n="bar.call">Call</span></a>
+    <a class="bar-wa" data-wa="bar" href="#" target="_blank" rel="noreferrer"><span class="wa-glyph" aria-hidden="true">◔</span><span data-i18n="bar.whatsapp">WhatsApp</span></a>
+    <button type="button" data-guide-play="te"><span aria-hidden="true">▶</span><span data-i18n="bar.audio">Audio guide</span></button>
+  </div>
+
+  <aside class="audio-panel" id="voice-panel" aria-labelledby="voice-title" hidden>
+    <div class="audio-panel-head">
+      <div><span class="audio-kicker" data-i18n="voice.kicker">RIGHT ADS · AUDIO GUIDE</span><h2 id="voice-title" data-i18n="voice.title">Listen to the guide</h2></div>
+      <button class="audio-close" id="voice-close" type="button" aria-label="Close"><span aria-hidden="true">×</span></button>
+    </div>
+    <p class="audio-desc" data-i18n="voice.description">The whole website read out in Telugu, Hindi or English.</p>
+    <div class="audio-pick" role="group">
+      <button type="button" data-guide-play="te">తెలుగు</button>
+      <button type="button" data-guide-play="hi">हिन्दी</button>
+      <button type="button" data-guide-play="en">English</button>
+    </div>
+    <audio id="voice-audio" preload="none" playsinline></audio>
+    <div class="audio-progress" aria-hidden="true"><span id="voice-progress"></span></div>
+    <div class="audio-controls">
+      <button class="btn btn-primary" id="voice-speak" type="button"><span aria-hidden="true">▶</span><span data-i18n="voice.speak">Play guide</span></button>
+      <button class="btn btn-quiet" id="voice-stop" type="button"><span aria-hidden="true">■</span><span data-i18n="voice.stop">Stop</span></button>
+    </div>
+    <p class="audio-status" id="voice-status" aria-live="polite" data-i18n="voice.statusReady">Pick a language and tap play.</p>
+    <p class="audio-hint" data-i18n="voice.instructions">Pick a language, then tap play.</p>
+    <div class="audio-links">
+      <button type="button" data-voice-command="services" data-i18n="voice.showServices">Services</button>
+      <button type="button" data-voice-command="3d" data-i18n="voice.show3d">3D view</button>
+      <button type="button" data-voice-command="gallery" data-i18n="voice.showGallery">Gallery</button>
+      <button type="button" data-voice-command="whatsapp" data-i18n="voice.showWhatsApp">WhatsApp</button>
+    </div>
   </aside>
+
+  <button class="audio-toggle" id="voice-toggle" type="button" aria-expanded="false" aria-controls="voice-panel">
+    <span class="audio-toggle-icon" aria-hidden="true">▶</span><span data-i18n="actions.audio">Listen to the guide</span>
+  </button>
 
   <script type="module" src="./js/main.js"></script>
 </body>

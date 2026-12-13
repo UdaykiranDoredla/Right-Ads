@@ -45,20 +45,20 @@ export const allProducts = serviceGroups.flatMap(group => group.products.map(pro
 
 // Supplied examples shown beside each 3D mockup so visitors can compare the concept with a real print photo.
 export const productReferences = {
-  hoarding: './assets/hoarding-billboard-01.png',
-  blacklight: './assets/hoarding-billboard-02.png',
-  'auto-rickshaw': './assets/street-hoarding-03.png',
-  'flex-vinyl': './assets/vinyl-banner.png',
-  'flute-board': './assets/flex-banner.png',
-  'one-way-vision': './assets/wide-format-printing.png',
-  'wall-stickers': './assets/wide-format-printing.png',
-  'id-cards': './assets/business-id-lanyard.png',
-  'office-files': './assets/brochure-catalogues.png',
-  'book-labels': './assets/school-id-cards.png',
-  offset: './assets/offset-printing.png',
-  brochures: './assets/brochure-folded-mockup.png',
-  pamphlets: './assets/promotional-print-items.png',
-  calendars: './assets/promotional-print-items.png',
-  keychain: './assets/printed-keychain.png',
-  'bill-books': './assets/offset-printing.png'
+  hoarding: './assets/hoarding-billboard-01.webp',
+  blacklight: './assets/hoarding-billboard-02.webp',
+  'auto-rickshaw': './assets/street-hoarding-03.webp',
+  'flex-vinyl': './assets/vinyl-banner.webp',
+  'flute-board': './assets/flex-banner.webp',
+  'one-way-vision': './assets/wide-format-printing.webp',
+  'wall-stickers': './assets/wide-format-printing.webp',
+  'id-cards': './assets/business-id-lanyard.webp',
+  'office-files': './assets/brochure-catalogues.webp',
+  'book-labels': './assets/school-id-cards.webp',
+  offset: './assets/offset-printing.webp',
+  brochures: './assets/brochure-folded-mockup.webp',
+  pamphlets: './assets/promotional-print-items.webp',
+  calendars: './assets/promotional-print-items.webp',
+  keychain: './assets/printed-keychain.webp',
+  'bill-books': './assets/offset-printing.webp'
 };

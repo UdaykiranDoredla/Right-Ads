@@ -1,4 +1,4 @@
-import { allProducts, serviceGroups } from './catalog.js';
+import { allProducts } from './catalog.js';
 
 let THREE;
 
@@ -269,9 +269,6 @@ export async function mountProductViewer(root) {
   if (!root) return;
   const loading = root.querySelector('.viewer-loading');
   const fallback = root.querySelector('.viewer-fallback');
-  const infoName = document.querySelector('#product-name');
-  const infoDesc = document.querySelector('#product-desc');
-  const infoNumber = document.querySelector('#product-number');
   const picker = document.querySelector('#product-select');
   try {
     THREE = await import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js');
@@ -281,7 +278,7 @@ export async function mountProductViewer(root) {
     const camera = new THREE.PerspectiveCamera(34, 1, .1, 100);
     camera.position.set(0, .1, 5.8);
     const renderer = new THREE.WebGLRenderer({ alpha: false, antialias: true });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, window.innerWidth < 700 ? 1.6 : 2));
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -324,33 +321,6 @@ export async function mountProductViewer(root) {
     let lastX = 0;
     let lastY = 0;
 
-    function updateProductLabels(language) {
-      const selected = allProducts.find(item => item.id === activeProduct);
-      if (!selected) return;
-      const selectedIndex = allProducts.findIndex(item => item.id === activeProduct);
-      infoName.textContent = selected.name[language];
-      infoDesc.textContent = selected.desc[language];
-      infoNumber.textContent = String(selectedIndex + 1).padStart(2, '0');
-      picker.value = activeProduct;
-    }
-
-    function populatePicker(language) {
-      const selected = activeProduct;
-      picker.replaceChildren();
-      serviceGroups.forEach(group => {
-        const optgroup = document.createElement('optgroup');
-        optgroup.label = group.name[language];
-        group.products.forEach(item => {
-          const option = document.createElement('option');
-          option.value = item.id;
-          option.textContent = item.name[language];
-          optgroup.append(option);
-        });
-        picker.append(optgroup);
-      });
-      picker.value = selected;
-    }
-
     function selectProduct(kind) {
       const selected = allProducts.find(item => item.id === kind);
       if (!selected) return;
@@ -367,15 +337,8 @@ export async function mountProductViewer(root) {
       modelBuilders[selected.model]?.(product);
       const fitScale = ['keychain', 'id', 'label'].includes(selected.model) ? .9 : 1;
       product.scale.setScalar(fitScale);
-      updateProductLabels(document.documentElement.lang || 'en');
     }
-    populatePicker(document.documentElement.lang || 'en');
-    picker.addEventListener('change', () => selectProduct(picker.value));
-    document.addEventListener('rightads:language-change', event => {
-      const language = event.detail?.language || 'en';
-      populatePicker(language);
-      updateProductLabels(language);
-    });
+    picker.addEventListener('change', event => selectProduct(event.target.value));
     selectProduct(activeProduct);
 
     const resize = () => {
@@ -413,20 +376,33 @@ export async function mountProductViewer(root) {
     renderer.domElement.addEventListener('dblclick', () => { targetX = -.08; targetY = -.24; targetScale = 1; });
 
     let frame = 0;
-    function animate() {
-      frame = requestAnimationFrame(animate);
+    let onScreen = true;
+    const fitFor = () => ['keychain', 'id', 'label'].includes(allProducts.find(item => item.id === activeProduct)?.model) ? .9 : 1;
+    function draw() {
       if (!dragging) targetY += .0013;
       rotationX += (targetX - rotationX) * .08;
       rotationY += (targetY - rotationY) * .08;
       scale += (targetScale - scale) * .08;
       product.rotation.x = rotationX;
       product.rotation.y = rotationY;
-      const activeModel = allProducts.find(item => item.id === activeProduct)?.model;
-      const fitScale = ['keychain', 'id', 'label'].includes(activeModel) ? .9 : 1;
-      product.scale.setScalar(scale * fitScale);
+      product.scale.setScalar(scale * fitFor());
       renderer.render(scene, camera);
     }
-    animate();
+    function animate() {
+      frame = 0;
+      if (!onScreen || document.hidden) return;
+      draw();
+      frame = requestAnimationFrame(animate);
+    }
+    function wake() {
+      if (!frame && onScreen && !document.hidden) frame = requestAnimationFrame(animate);
+    }
+    draw();
+    new IntersectionObserver(entries => {
+      onScreen = entries[0]?.isIntersecting ?? true;
+      wake();
+    }, { threshold: 0 }).observe(root);
+    document.addEventListener('visibilitychange', wake);
     loading?.classList.add('hidden');
     fallback?.classList.add('hidden');
     return () => { cancelAnimationFrame(frame); renderer.dispose(); };

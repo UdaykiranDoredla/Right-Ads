@@ -3,9 +3,12 @@ import { buildInquiryMessage, openWhatsApp } from './whatsapp.js';
 import { mountProductViewer } from './product-viewer.js';
 import { translations } from './translations.js';
 import { allProducts, productReferences, serviceGroups } from './catalog.js';
+import { guideTracks, guideLinksLabel } from './audio-config.js';
 
 let savedLanguage = 'en';
-try { savedLanguage = localStorage.getItem('rightAdsLanguage') || 'en'; } catch {}
+try {
+  savedLanguage = localStorage.getItem('rightAdsLanguage') || (navigator.language || 'en').slice(0, 2);
+} catch {}
 let currentLanguage = savedLanguage;
 if (!translations[currentLanguage]) currentLanguage = 'en';
 const languageButtons = [...document.querySelectorAll('[data-language]')];
@@ -110,7 +113,6 @@ function applyLanguage(language, persist = true) {
   heroEyebrows[1].textContent = t.hero.eyebrowEnd;
   setHtml('.hero h1', t.hero.title);
   document.querySelector('.hero-lede').textContent = t.hero.lede;
-  document.querySelector('#compat-note').textContent = t.hero.compat;
   setHtml('.hero-actions .button', `${t.hero.start} <span>↗</span>`);
   setHtml('.hero-actions .text-link', `<span class="phone-icon">↗</span> ${t.hero.call}`);
   document.querySelector('.hero-foot > span:not(.hero-index)').innerHTML = t.hero.team;
@@ -199,7 +201,12 @@ function applyLanguage(language, persist = true) {
   document.querySelector('.footer-contact > span').textContent = t.footer.contact;
   document.querySelector('.footer-contact [data-call]').innerHTML = `${t.footer.call} <b>↗</b>`;
   document.querySelector('.footer-contact [data-whatsapp]').innerHTML = `${t.footer.whatsapp} <b>↗</b>`;
-  document.querySelector('.footer-social > span').textContent = t.footer.social;
+  document.querySelector('.footer-guide > span').textContent = guideLinksLabel[language];
+  document.querySelectorAll('[data-guide-play]').forEach(button => {
+    button.innerHTML = `${guideTracks[button.dataset.guidePlay].name} <b>▶</b>`;
+  });
+  document.querySelector('#hero-listen-label').textContent = guideTracks[language].listen;
+  document.querySelector('#hero-listen').setAttribute('aria-label', guideTracks[language].listen);
   document.querySelector('.footer-bottom span:nth-child(2)').textContent = t.footer.bottom;
   document.querySelector('.footer-bottom a').textContent = `${t.footer.back} ↑`;
   document.querySelector('.floating-whatsapp > span:last-child').textContent = t.footer.whatsapp;
@@ -229,18 +236,24 @@ function applyLanguage(language, persist = true) {
 const voicePanel = document.querySelector('#voice-panel');
 const voiceToggle = document.querySelector('#voice-toggle');
 const voiceStatus = document.querySelector('#voice-status');
+const guideAudio = document.querySelector('#voice-audio');
+const guideProgress = document.querySelector('#voice-progress-bar');
+const heroListen = document.querySelector('#hero-listen');
 const languageSpeechTag = { en: 'en-IN', hi: 'hi-IN', te: 'te-IN' };
 const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
 let voiceRecognition = null;
+let audioBlocked = false;
+let guiding = false;
 
 function setVoicePanel(open) {
   voicePanel.hidden = !open;
   voiceToggle.setAttribute('aria-expanded', String(open));
-  if (open) voiceStatus.textContent = translations[currentLanguage].voice.statusReady;
+  if (open && !guiding) voiceStatus.textContent = translations[currentLanguage].voice.statusReady;
 }
 
 function speechVoicesReady() {
   const synth = window.speechSynthesis;
+  if (!synth) return Promise.resolve([]);
   const initial = synth.getVoices();
   if (initial.length) return Promise.resolve(initial);
   return new Promise(resolve => {
@@ -255,42 +268,89 @@ function speechVoicesReady() {
   });
 }
 
-async function speakGuide() {
-  const language = currentLanguage;
+function setGuiding(active) {
+  guiding = active;
+  heroListen.classList.toggle('is-playing', active);
+  if (!active) guideProgress.style.width = '0%';
+}
+
+function stopGuide() {
+  try { guideAudio.pause(); guideAudio.currentTime = 0; } catch {}
+  if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+  setGuiding(false);
+}
+
+// Second choice: the device voice. Some phones and browsers have no Telugu voice,
+// so this is only used when the recorded MP3 cannot play.
+async function speakWithSynthesis(language) {
   const voice = translations[language].voice;
   if (!('speechSynthesis' in window)) {
+    setGuiding(false);
     voiceStatus.textContent = voice.statusSpeechUnsupported;
     return;
   }
-  window.speechSynthesis.cancel();
-  voiceStatus.textContent = voice.statusSpeaking;
-  const availableVoices = await speechVoicesReady();
-  if (currentLanguage !== language) return;
-  const languageCode = languageSpeechTag[language].toLowerCase();
-  const matchingVoice = availableVoices.find(item => item.lang.toLowerCase() === languageCode)
-    || availableVoices.find(item => item.lang.toLowerCase().startsWith(`${language}-`));
-  if (!matchingVoice && language !== 'en') {
-    voiceStatus.textContent = voice.statusVoiceUnavailable;
-    return;
-  }
+  const voices = await speechVoicesReady();
+  if (!guiding) return;
+  const tag = languageSpeechTag[language].toLowerCase();
+  const match = voices.find(item => item.lang.toLowerCase() === tag)
+    || voices.find(item => item.lang.toLowerCase().startsWith(`${language}-`))
+    || voices.find(item => item.lang.toLowerCase().startsWith('en'));
   const utterance = new SpeechSynthesisUtterance(voice.guide);
   utterance.lang = languageSpeechTag[language];
-  if (matchingVoice) utterance.voice = matchingVoice;
-  utterance.rate = 0.94;
-  utterance.onend = () => { voiceStatus.textContent = translations[currentLanguage].voice.statusReady; };
-  utterance.onerror = event => {
-    const message = ['language-unavailable', 'voice-unavailable'].includes(event.error)
-      ? translations[currentLanguage].voice.statusVoiceUnavailable
-      : translations[currentLanguage].voice.statusSpeechUnsupported;
-    voiceStatus.textContent = message;
+  utterance.rate = .94;
+  if (match) utterance.voice = match;
+  utterance.onend = () => {
+    setGuiding(false);
+    voiceStatus.textContent = translations[currentLanguage].voice.statusReady;
   };
+  utterance.onerror = () => {
+    setGuiding(false);
+    voiceStatus.textContent = translations[currentLanguage].voice.statusVoiceUnavailable;
+  };
+  voiceStatus.textContent = voice.statusSpeaking;
   window.speechSynthesis.speak(utterance);
 }
+
+async function playGuide(language = currentLanguage) {
+  if (!translations[language]) language = 'en';
+  stopGuide();
+  voiceStatus.textContent = translations[language].voice.statusSpeaking;
+  setGuiding(true);
+  if (!audioBlocked) {
+    guideAudio.src = guideTracks[language].track;
+    guideAudio.dataset.language = language;
+    try {
+      await guideAudio.play();
+      return;
+    } catch {
+      audioBlocked = true;
+    }
+  }
+  speakWithSynthesis(language);
+}
+
+guideAudio.addEventListener('timeupdate', () => {
+  if (!guideAudio.duration) return;
+  guideProgress.style.width = `${Math.min(100, (guideAudio.currentTime / guideAudio.duration) * 100)}%`;
+});
+guideAudio.addEventListener('ended', () => {
+  setGuiding(false);
+  voiceStatus.textContent = translations[currentLanguage].voice.statusReady;
+});
+guideAudio.addEventListener('error', () => {
+  audioBlocked = true;
+  if (guiding) speakWithSynthesis(guideAudio.dataset.language || currentLanguage);
+});
+
 function handleVoiceCommand(rawText) {
   const value = rawText.toLocaleLowerCase().normalize('NFC').replace(/[-_.,!?]/g, ' ').replace(/\s+/g, ' ').trim();
   const t = translations[currentLanguage].voice;
   voiceStatus.textContent = `${t.statusHeard}${rawText}`;
   const includes = (...words) => words.some(word => value.includes(word));
+  if (includes('listen', 'audio', 'guide', 'వినండి', 'వినిపించు', 'గైడ్', 'गाइड', 'सुनाओ')) {
+    playGuide();
+    return true;
+  }
   if (includes('whatsapp', 'what s app', 'व्हाट्सऐप', 'व्हाट्सएप', 'वाट्सअप', 'వాట్సాప్')) {
     openWhatsApp(translations[currentLanguage].whatsapp.intro);
     return true;
@@ -346,10 +406,18 @@ function handleVoiceCommand(rawText) {
 
 voiceToggle.addEventListener('click', () => setVoicePanel(voicePanel.hidden));
 document.querySelector('#voice-close').addEventListener('click', () => setVoicePanel(false));
-document.querySelector('#voice-speak').addEventListener('click', speakGuide);
+document.querySelector('#voice-speak').addEventListener('click', () => playGuide(currentLanguage));
+heroListen.addEventListener('click', () => {
+  setVoicePanel(true);
+  playGuide(currentLanguage);
+});
+document.querySelectorAll('[data-guide-play]').forEach(button => button.addEventListener('click', () => {
+  setVoicePanel(true);
+  playGuide(button.dataset.guidePlay);
+}));
 document.querySelector('#voice-stop').addEventListener('click', () => {
-  if ('speechSynthesis' in window) window.speechSynthesis.cancel();
-  try { voiceRecognition?.stop(); } catch {}
+  stopGuide();
+  try { voiceRecognition?.abort(); } catch {}
   voiceStatus.textContent = translations[currentLanguage].voice.statusReady;
 });
 document.querySelector('#voice-listen').addEventListener('click', () => {
@@ -358,6 +426,7 @@ document.querySelector('#voice-listen').addEventListener('click', () => {
     voiceStatus.textContent = voice.statusUnsupported;
     return;
   }
+  stopGuide();
   if (!voiceRecognition) {
     voiceRecognition = new Recognition();
     voiceRecognition.interimResults = false;
@@ -378,12 +447,16 @@ document.querySelector('#voice-listen').addEventListener('click', () => {
   }
   voiceRecognition.lang = languageSpeechTag[currentLanguage];
   voiceStatus.textContent = voice.statusListening;
-  try { voiceRecognition.start(); } catch { voiceStatus.textContent = voice.statusError; }
+  try { voiceRecognition.abort(); } catch {}
+  setTimeout(() => {
+    try { voiceRecognition.start(); } catch { voiceStatus.textContent = voice.statusError; }
+  }, 80);
 });
 document.querySelectorAll('[data-voice-command]').forEach(button => button.addEventListener('click', () => {
   handleVoiceCommand(button.dataset.voiceCommand);
   if (button.dataset.voiceCommand !== 'whatsapp') setVoicePanel(false);
 }));
+
 function formServiceValue() {
   return document.querySelector('[name="service"]')?.value || '';
 }
@@ -402,15 +475,6 @@ document.querySelectorAll('[data-whatsapp]').forEach(link => {
       service: selectedService ? serviceName(selectedService) : translations[currentLanguage].whatsapp.generic
     }, currentLanguage));
   });
-});
-document.querySelectorAll('[data-social]').forEach(link => {
-  const url = siteConfig.social[link.dataset.social];
-  if (url) link.href = url;
-  else {
-    link.href = '#';
-    link.title = `Add the ${link.dataset.social} profile URL in js/site-config.js`;
-    link.addEventListener('click', event => event.preventDefault());
-  }
 });
 document.querySelectorAll('[data-service-image]').forEach(image => {
   const configuredPath = siteConfig.serviceImages[image.dataset.serviceImage];
@@ -458,7 +522,10 @@ nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
   menuToggle.setAttribute('aria-expanded', 'false');
 }));
 
-languageButtons.forEach(button => button.addEventListener('click', () => applyLanguage(button.dataset.language)));
+languageButtons.forEach(button => button.addEventListener('click', () => {
+  stopGuide();
+  applyLanguage(button.dataset.language);
+}));
 document.querySelector('#product-select').addEventListener('change', event => {
   const product = allProducts.find(item => item.id === event.target.value);
   if (!product) return;
@@ -469,4 +536,58 @@ document.querySelector('#product-select').addEventListener('change', event => {
 });
 applyLanguage(currentLanguage, false);
 
+// Scroll reveals and 3D card tilt. Both stop when the visitor asks for less motion.
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const finePointer = window.matchMedia('(pointer: fine)').matches;
+document.documentElement.classList.add('anim');
+
+function initMotion() {
+  const targets = [
+    ...document.querySelectorAll('.section-heading > *'),
+    ...document.querySelectorAll('.service-card'),
+    ...document.querySelectorAll('.process-intro, .process-step'),
+    ...document.querySelectorAll('.reference-grid figure'),
+    ...document.querySelectorAll('.inquiry-copy, .inquiry-form'),
+    ...document.querySelectorAll('.location-copy, .location-photo'),
+    ...document.querySelectorAll('.closing-copy')
+  ];
+  targets.forEach(node => node.classList.add('reveal'));
+  document.querySelectorAll('.service-grid, .reference-grid, .process-steps').forEach(grid => {
+    [...grid.children].forEach((child, index) => child.style.setProperty('--reveal-delay', `${Math.min(index, 8) * 70}ms`));
+  });
+  if (reduceMotion || !('IntersectionObserver' in window)) {
+    targets.forEach(node => node.classList.add('is-in'));
+    return;
+  }
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('is-in');
+      observer.unobserve(entry.target);
+    });
+  }, { rootMargin: '0px 0px -5% 0px', threshold: 0 });
+  targets.forEach(node => observer.observe(node));
+}
+
+function initTilt() {
+  if (reduceMotion || !finePointer) return;
+  document.querySelectorAll('.service-card, .reference-grid figure').forEach(card => {
+    card.setAttribute('data-tilt', '');
+    card.addEventListener('pointermove', event => {
+      const box = card.getBoundingClientRect();
+      if (!box.width || !box.height) return;
+      const tiltX = ((event.clientY - box.top) / box.height - .5) * -7;
+      const tiltY = ((event.clientX - box.left) / box.width - .5) * 9;
+      card.style.setProperty('--rx', `${tiltX.toFixed(2)}deg`);
+      card.style.setProperty('--ry', `${tiltY.toFixed(2)}deg`);
+    });
+    card.addEventListener('pointerleave', () => {
+      card.style.setProperty('--rx', '0deg');
+      card.style.setProperty('--ry', '0deg');
+    });
+  });
+}
+
+initMotion();
+initTilt();
 mountProductViewer(document.querySelector('#product-viewer'));

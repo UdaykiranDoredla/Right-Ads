@@ -17,8 +17,8 @@ bill books, mugs, pens, keychains, umbrellas, bags, standees, flags and backdrop
 - **Recorded audio guide.** Telugu, Hindi and English, read by a free neural voice and stored as
   plain MP3. It plays on any phone, with no microphone and no installed language voice.
   One audio button in the hero, one in the footer and one in the mobile bar open the same panel.
-- **WhatsApp in four places only:** the hero, the floating button, the mobile bar and the
-  enquiry form. Everything else sends the visitor to the form.
+- **WhatsApp in three places only:** the hero button, the mobile bar and the enquiry form.
+  Everything else sends the visitor to the form.
 - **Three languages.** English, Hindi and Telugu. The browser language is used on the first visit
   and the choice is saved.
 - **Project starter.** The form builds a ready WhatsApp message with the object, quantity and

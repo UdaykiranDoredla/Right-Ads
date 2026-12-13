@@ -244,7 +244,7 @@ async function playGuide(language = currentLanguage) {
   audio.src = guideTracks[language].track;
   audio.dataset.language = language;
   markGuiding(true);
-  if (status) status.textContent = translations[language].voice.statusSpeaking;
+  if (status) status.textContent = translations[language].voice.statusLoading;
   try {
     audio.load();
     await audio.play();
@@ -257,6 +257,12 @@ if (audio) {
   audio.addEventListener('timeupdate', () => {
     if (!audio.duration) return;
     progress.style.width = `${Math.min(100, (audio.currentTime / audio.duration) * 100)}%`;
+  });
+  audio.addEventListener('playing', () => {
+    if (guiding && status) status.textContent = translations[audio.dataset.language || currentLanguage].voice.statusSpeaking;
+  });
+  audio.addEventListener('waiting', () => {
+    if (guiding && status) status.textContent = translations[audio.dataset.language || currentLanguage].voice.statusLoading;
   });
   audio.addEventListener('ended', () => {
     markGuiding(false);

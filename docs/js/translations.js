@@ -14,8 +14,8 @@ export const translations = {
     topbar: { main: 'DESIGN · PRINT · INSTALL', side: 'MIRYALAGUDA, TELANGANA' },
     nav: { services: 'Services', objects: 'All objects', process: 'How we work', gallery: 'Image library', studio: 'Studio', skip: 'Skip to content' },
     actions: {
-      call: 'Call the studio', whatsapp: 'WhatsApp us', ask: 'Ask price on WhatsApp',
-      quote: 'Get a quote on WhatsApp', start: 'Start a project', voice: 'Voice guide',
+      call: 'Call the studio', whatsapp: 'WhatsApp us', ask: 'Ask price',
+      quote: 'Get a quote on WhatsApp', start: 'Start a project', enquiry: 'Send an enquiry', voice: 'Voice guide',
       audio: 'Listen to the guide', map: 'Get directions'
     },
     hero: {
@@ -47,8 +47,8 @@ export const translations = {
       eyebrow: '03 / THE FULL LIST',
       eyebrowEnd: 'ONE BUTTON PER OBJECT',
       title: 'Pick your object.<br><span class="grad-text">Send one message.</span>',
-      intro: 'This is the complete list we print and install. Tap any button to open WhatsApp with the object already named.',
-      note: 'Do you need something that is not on this list? Send a photo on WhatsApp and we will tell you how we make it.'
+      intro: 'This is the complete list we print and install. Tap an object to start one enquiry form, already filled in.',
+      note: 'Do you need something that is not on this list? Write it in the form below and we will tell you how we make it.'
     },
     process: {
       eyebrow: '04 / HOW WE WORK',
@@ -108,7 +108,8 @@ export const translations = {
       copy: 'Copy the message',
       privacy: 'Your details are only used to answer this enquiry.',
       sent: 'Your WhatsApp message is ready in a new tab.',
-      copied: 'Message copied. Paste it in WhatsApp or email.'
+      copied: 'Message copied. Paste it in WhatsApp or email.',
+      picked: '{object} is selected. Add your name and send.'
     },
     footer: {
       tagline: 'MADE HERE.<br>MEANT TO BE SEEN.',
@@ -182,8 +183,8 @@ export const translations = {
     topbar: { main: 'डिज़ाइन · प्रिंट · इंस्टॉल', side: 'मिर्यालगुडा, तेलंगाना' },
     nav: { services: 'सेवाएँ', objects: 'सभी सामान', process: 'हम कैसे काम करते हैं', gallery: 'तस्वीरें', studio: 'स्टूडियो', skip: 'मुख्य भाग पर जाएँ' },
     actions: {
-      call: 'स्टूडियो को कॉल करें', whatsapp: 'व्हाट्सएप करें', ask: 'व्हाट्सएप पर कीमत पूछें',
-      quote: 'व्हाट्सएप पर कीमत लें', start: 'काम शुरू करें', voice: 'आवाज़ गाइड',
+      call: 'स्टूडियो को कॉल करें', whatsapp: 'व्हाट्सएप करें', ask: 'कीमत पूछें',
+      quote: 'व्हाट्सएप पर कीमत लें', start: 'काम शुरू करें', enquiry: 'पूछताछ भेजें', voice: 'आवाज़ गाइड',
       audio: 'गाइड सुनें', map: 'रास्ता देखें'
     },
     hero: {
@@ -215,8 +216,8 @@ export const translations = {
       eyebrow: '03 / पूरी सूची',
       eyebrowEnd: 'हर सामान के लिए एक बटन',
       title: 'अपना सामान चुनें।<br><span class="grad-text">एक संदेश भेजें।</span>',
-      intro: 'यह पूरी सूची है जो हम छापते और लगाते हैं। किसी भी बटन को दबाएँ, व्हाट्सएप में सामान का नाम पहले से लिखा आएगा।',
-      note: 'सूची में न हो ऐसा कुछ चाहिए? व्हाट्सएप पर फोटो भेजें, हम बताएँगे कैसे बनेगा।'
+      intro: 'यह पूरी सूची है जो हम छापते और लगाते हैं। सामान पर दबाएँ, फॉर्म पहले से भरा मिलेगा।',
+      note: 'सूची में न हो ऐसा कुछ चाहिए? नीचे फॉर्म में लिखें, हम बताएँगे कैसे बनेगा।'
     },
     process: {
       eyebrow: '04 / हम कैसे काम करते हैं',
@@ -276,7 +277,8 @@ export const translations = {
       copy: 'संदेश कॉपी करें',
       privacy: 'आपकी जानकारी सिर्फ़ इस पूछताछ के जवाब के लिए है।',
       sent: 'आपका व्हाट्सएप संदेश नए टैब में तैयार है।',
-      copied: 'संदेश कॉपी हो गया। व्हाट्सएप या ईमेल में पेस्ट करें।'
+      copied: 'संदेश कॉपी हो गया। व्हाट्सएप या ईमेल में पेस्ट करें।',
+      picked: '{object} चुना गया। नाम लिखकर भेजें।'
     },
     footer: {
       tagline: 'यहीं बना।<br>सबको दिखे।',
@@ -350,8 +352,8 @@ export const translations = {
     topbar: { main: 'డిజైన్ · ప్రింట్ · ఇన్‌స్టాల్', side: 'మిర్యాలగూడ, తెలంగాణ' },
     nav: { services: 'సేవలు', objects: 'అన్ని వస్తువులు', process: 'మేము ఎలా పని చేస్తాము', gallery: 'చిత్రాలు', studio: 'స్టూడియో', skip: 'ముఖ్య భాగానికి వెళ్లండి' },
     actions: {
-      call: 'స్టూడియోకు కాల్ చేయండి', whatsapp: 'వాట్సాప్ చేయండి', ask: 'వాట్సాప్‌లో ధర అడగండి',
-      quote: 'వాట్సాప్‌లో ధర తెలుసుకోండి', start: 'పని మొదలుపెట్టండి', voice: 'వాయిస్ గైడ్',
+      call: 'స్టూడియోకు కాల్ చేయండి', whatsapp: 'వాట్సాప్ చేయండి', ask: 'ధర అడగండి',
+      quote: 'వాట్సాప్‌లో ధర తెలుసుకోండి', start: 'పని మొదలుపెట్టండి', enquiry: 'విచారణ పంపండి', voice: 'వాయిస్ గైడ్',
       audio: 'గైడ్ వినండి', map: 'దారి చూసుకోండి'
     },
     hero: {
@@ -383,8 +385,8 @@ export const translations = {
       eyebrow: '03 / పూర్తి జాబితా',
       eyebrowEnd: 'ప్రతి వస్తువుకు ఒక బటన్',
       title: 'మీ వస్తువు ఎంచుకోండి.<br><span class="grad-text">ఒక సందేశం పంపండి.</span>',
-      intro: 'మేము ముద్రించి అమర్చే పూర్తి జాబితా ఇది. ఏ బటన్ నొక్కినా వాట్సాప్‌లో వస్తువు పేరుతో సందేశం సిద్ధంగా ఉంటుంది.',
-      note: 'జాబితాలో లేని వస్తువు కావాలా? వాట్సాప్‌లో ఫోటో పంపండి, ఎలా తయారు చేస్తామో చెబుతాము.'
+      intro: 'మేము ముద్రించి అమర్చే పూర్తి జాబితా ఇది. వస్తువును నొక్కండి, ఫారం ముందే నింపి ఉంటుంది.',
+      note: 'జాబితాలో లేని వస్తువు కావాలా? కింద ఫారంలో రాయండి, ఎలా తయారు చేస్తామో చెబుతాము.'
     },
     process: {
       eyebrow: '04 / మేము ఎలా పని చేస్తాము',
@@ -444,7 +446,8 @@ export const translations = {
       copy: 'సందేశం కాపీ చేయండి',
       privacy: 'మీ వివరాలు ఈ ప్రశ్నకు జవాబు ఇవ్వడానికే ఉపయోగిస్తాము.',
       sent: 'మీ వాట్సాప్ సందేశం కొత్త ట్యాబ్‌లో సిద్ధంగా ఉంది.',
-      copied: 'సందేశం కాపీ అయింది. వాట్సాప్ లేదా ఈమెయిల్‌లో పేస్ట్ చేయండి.'
+      copied: 'సందేశం కాపీ అయింది. వాట్సాప్ లేదా ఈమెయిల్‌లో పేస్ట్ చేయండి.',
+      picked: '{object} ఎంచుకున్నారు. పేరు రాసి పంపండి.'
     },
     footer: {
       tagline: 'ఇక్కడే తయారు.<br>అందరూ చూడాలి.',

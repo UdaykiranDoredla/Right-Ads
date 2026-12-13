@@ -32,15 +32,9 @@ function refreshWhatsAppLinks() {
   document.querySelectorAll('[data-wa]').forEach(link => {
     link.href = whatsappUrl(genericMessage());
   });
-  document.querySelectorAll('[data-wa-product]').forEach(link => {
-    link.href = whatsappUrl(priceMessage(currentProduct.name[currentLanguage], currentLanguage));
-  });
   document.querySelectorAll('[data-call]').forEach(link => {
     link.href = callUrl();
     link.setAttribute('aria-label', t().actions.call);
-  });
-  document.querySelectorAll('[data-wa-extra]').forEach(link => {
-    link.href = whatsappUrl(genericMessage());
   });
 }
 
@@ -63,7 +57,7 @@ function renderServices() {
           <p>${escapeHtml(group.intro[currentLanguage])}</p>
           <ul class="card-list">${group.products.slice(0, 4).map(product => `<li>${escapeHtml(product.name[currentLanguage])}</li>`).join('')}</ul>
           <div class="card-foot">
-            <a class="btn btn-wa btn-sm" href="${whatsappUrl(priceMessage(first.name[currentLanguage], currentLanguage))}" target="_blank" rel="noreferrer">${waIcon}<span>${escapeHtml(t().services.cardCta)}</span></a>
+            <button class="btn btn-ask btn-sm" type="button" data-ask="${first.id}"><span>${escapeHtml(t().services.cardCta)}</span> ↗</button>
             <button class="card-3d" type="button" data-pick="${first.id}">3D ↗</button>
           </div>
         </div>
@@ -79,9 +73,9 @@ function renderObjects() {
       <header><h3>${escapeHtml(group.name[currentLanguage])}</h3><span>${group.products.length} ${escapeHtml(t().services.count)}</span></header>
       <div class="chips">
         ${group.products.map(product => `
-          <a class="chip" href="${whatsappUrl(priceMessage(product.name[currentLanguage], currentLanguage))}" target="_blank" rel="noreferrer">
-            <span>${escapeHtml(product.name[currentLanguage])}</span>${waIcon}
-          </a>`).join('')}
+          <button class="chip" type="button" data-ask="${product.id}">
+            <span>${escapeHtml(product.name[currentLanguage])}</span><span class="chip-arrow" aria-hidden="true">↗</span>
+          </button>`).join('')}
       </div>
     </section>`).join('');
 }
@@ -155,6 +149,28 @@ function selectProduct(id, { scroll = false } = {}) {
   if (scroll) document.querySelector('.hero-stage').scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
 }
 
+// Every "ask" button feeds the one enquiry form. No second enquiry flow.
+function askObject(id) {
+  const product = allProducts.find(item => item.id === id) || currentProduct;
+  const form = document.querySelector('#inquiry-form');
+  const select = form.querySelector('[name="service"]');
+  if (select) {
+    select.value = product.id;
+    select.dispatchEvent(new Event('change'));
+  }
+  selectProduct(product.id);
+  const section = document.querySelector('#inquiry');
+  section.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+  section.classList.add('is-target');
+  setTimeout(() => section.classList.remove('is-target'), 1600);
+  setTimeout(() => {
+    const name = form.querySelector('[name="name"]');
+    if (name && window.innerWidth > 640) name.focus({ preventScroll: true });
+    const feedback = document.querySelector('#form-feedback');
+    if (feedback) feedback.textContent = translations[currentLanguage].form.picked.replace('{object}', product.name[currentLanguage]);
+  }, 500);
+}
+
 /* ---------- Language ---------- */
 
 function applyLanguage(language, { persist = true } = {}) {
@@ -212,13 +228,14 @@ function setStatus(key, extraHtml = '') {
 
 function setPanel(open) {
   panel.hidden = !open;
-  toggle.setAttribute('aria-expanded', String(open));
+  if (toggle) toggle.setAttribute('aria-expanded', String(open));
+  document.querySelectorAll('[data-guide-open]').forEach(button => button.setAttribute('aria-expanded', String(open)));
   if (open) document.querySelectorAll('[data-guide-play]').forEach(button => button.classList.toggle('is-current', button.dataset.guidePlay === guidingLanguage));
 }
 
 function markGuiding(active) {
   guiding = active;
-  toggle.classList.toggle('is-playing', active);
+  if (toggle) toggle.classList.toggle('is-playing', active);
   if (!active) progress.style.width = '0%';
   document.querySelectorAll('[data-guide-play]').forEach(button => button.classList.toggle('is-playing', active && button.dataset.guidePlay === guidingLanguage));
 }
@@ -311,6 +328,11 @@ document.querySelector('#product-select').addEventListener('change', event => {
 document.addEventListener('click', event => {
   const pick = event.target.closest('[data-pick]');
   if (pick) selectProduct(pick.dataset.pick, { scroll: true });
+  const ask = event.target.closest('[data-ask]');
+  if (ask) { event.preventDefault(); askObject(ask.dataset.ask); return; }
+  if (event.target.closest('[data-ask-product]')) { askObject(currentProduct.id); return; }
+  const open = event.target.closest('[data-guide-open]');
+  if (open) { event.preventDefault(); setPanel(true); return; }
   const guide = event.target.closest('[data-guide-play]');
   if (guide) {
     event.preventDefault();
@@ -393,7 +415,7 @@ function setupMotion() {
 
 function setupTilt() {
   if (reduceMotion || !finePointer) return;
-  document.querySelectorAll('.service-card, .gallery figure').forEach(card => {
+  document.querySelectorAll('.service-card, .gallery figure, .step').forEach(card => {
     if (card.dataset.tilt) return;
     card.dataset.tilt = 'on';
     card.addEventListener('pointermove', event => {

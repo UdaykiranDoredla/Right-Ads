@@ -10,14 +10,15 @@ bill books, mugs, pens, keychains, umbrellas, bags, standees, flags and backdrop
 
 ## What the page does
 
-- **29 objects in six categories.** Each object has its own WhatsApp button, so the message
-  arrives with the object already named. The page has no contact form that can fail silently:
-  every enquiry ends in WhatsApp or a phone call.
+- **29 objects in six categories.** Tap any object and the enquiry form opens with that object
+  already chosen. There is one enquiry form and one WhatsApp message, not a button on every item.
 - **Live 3D preview.** Every object has a 3D model. Drag to turn it, scroll to zoom, double click
   to reset. The list in the preview jumps to any object.
 - **Recorded audio guide.** Telugu, Hindi and English, read by a free neural voice and stored as
   plain MP3. It plays on any phone, with no microphone and no installed language voice.
-  Buttons sit in the hero, the floating audio panel, the footer and the mobile bar.
+  One audio button in the hero, one in the footer and one in the mobile bar open the same panel.
+- **WhatsApp in four places only:** the hero, the floating button, the mobile bar and the
+  enquiry form. Everything else sends the visitor to the form.
 - **Three languages.** English, Hindi and Telugu. The browser language is used on the first visit
   and the choice is saved.
 - **Project starter.** The form builds a ready WhatsApp message with the object, quantity and
